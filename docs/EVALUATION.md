@@ -417,3 +417,75 @@ the local suite to 43 passing tests in 29.94 seconds.
 Index-count validation alone does not establish metadata ordering.
 Index construction and artifact verification must preserve the
 original chunk ordering.
+
+## BM25 development benchmark results
+
+Both lexical indexes were evaluated using the same fixed-token
+chunks and 329 eligible development questions as the dense
+baselines. Candidate depth remained fixed at 100.
+
+### Retrieval quality
+
+| Metric | Dense 10K | BM25 10K | Dense 20K | BM25 20K |
+|---|---:|---:|---:|---:|
+| **Recall@5** | 72.23% | 86.48% | 68.76% | 83.08% |
+| recall@10 | 79.76% | 91.02% | 74.20% | 88.74% |
+| recall@20 | 82.26% | 94.36% | 79.72% | 91.86% |
+| recall@50 | 87.64% | 96.21% | 83.82% | 94.25% |
+| recall@100 | 88.94% | 96.73% | 86.70% | 96.11% |
+| precision@5 | 20.61% | 24.44% | 19.27% | 23.59% |
+| hit_rate@5 | 76.60% | 90.27% | 73.56% | 87.23% |
+| mrr@5 | 69.01% | 82.82% | 64.88% | 79.29% |
+| ndcg@5 | 68.32% | 82.51% | 63.92% | 78.74% |
+
+### Category-level Recall@5
+
+| Category | Questions | BM25 10K | BM25 20K |
+|---|---:|---:|---:|
+| basic | 122 | 94.26% | 93.44% |
+| completeness | 14 | 57.82% | 57.82% |
+| conflicting_info | 14 | 96.43% | 92.86% |
+| constrained | 21 | 97.62% | 97.62% |
+| intra_document_reasoning | 28 | 100.00% | 100.00% |
+| miscellaneous | 14 | 100.00% | 92.86% |
+| project_related | 28 | 80.12% | 77.64% |
+| semantic | 88 | 71.59% | 62.50% |
+
+### Resource comparison
+
+| Measurement | Dense 10K | BM25 10K | Dense 20K | BM25 20K |
+|---|---:|---:|---:|---:|
+| Mean latency (ms) | 30.28 | 4.01 | 43.14 | 4.90 |
+| P50 latency (ms) | 29.79 | 3.95 | 42.60 | 4.78 |
+| P95 latency (ms) | 34.50 | 4.86 | 47.01 | 6.33 |
+| Search index size (MiB) | 132.60 | 50.55 | 263.55 | 96.60 |
+
+Search index sizes exclude shared chunk metadata.
+Latency measurements are indicative: lexical evaluation
+includes rank capture, while dense evaluation includes
+GPU synchronization. These are not deployment latencies.
+
+### Shared computation
+
+- Tokenized chunks: 89,957.
+- Duplicate tokenizations avoided: 45,262.
+- Shared tokenization time: 10.52 seconds.
+- Additional dense embeddings: zero.
+- Separate corpus-specific BM25 indexes were constructed.
+
+### Findings
+
+- 10K Recall@5 improved from 72.23% to 86.48% (+14.25 percentage points).
+- 20K Recall@5 improved from 68.76% to 83.08% (+14.32 percentage points).
+- Both corpora exceeded the development objective of 83%.
+- The 20K BM25 configuration is provisionally preferred
+  under the larger-corpus selection policy.
+- Semantic and completeness questions remain challenging.
+- Hybrid retrieval must demonstrate measured improvement
+  rather than being assumed superior to lexical retrieval.
+- Held-out evaluation has not yet been performed.
+
+Measured artifacts:
+
+- [10K BM25 results](../evaluation/results/bm25_fixed_10k/)
+- [20K BM25 results](../evaluation/results/bm25_fixed_20k/)

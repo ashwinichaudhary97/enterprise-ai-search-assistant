@@ -1,0 +1,62 @@
+{
+  "experiment": "bm25_fixed_20k",
+  "repository_commit": "e3e3f74d3616768394b13df5797cb9be51052327",
+  "dataset_revision": "69916e31c68aa5963c00248fd7f0bc12d04fd235",
+  "library": "bm25s",
+  "library_version": "0.3.18",
+  "scipy_version": "1.16.3",
+  "configuration": {
+    "method": "lucene",
+    "k1": 1.5,
+    "b": 0.75,
+    "lowercase": true,
+    "stopwords": null,
+    "stemmer": null,
+    "searchable_text": "title_and_content",
+    "candidate_k": 100,
+    "exclude_zero_scores": true
+  },
+  "corpus_records": 20000,
+  "indexed_chunks": 89957,
+  "unique_document_ids": 19999,
+  "chunk_id_sha256": "0d907f224f2398c214bfb4485602e19f9877f4dc039b6839056cfb5de181d4ce",
+  "ordered_chunk_id_sha256": "272fd3804add69d1f24622dc04ce43dddb75d5441d65243d9453589dc259e491",
+  "shared_tokenization": {
+    "tokenized_chunks": 89957,
+    "reused_chunk_tokenizations": 45262,
+    "vocabulary_size": 141188,
+    "total_tokens_10k": 8733796,
+    "total_tokens_20k": 17334417,
+    "mean_tokens_per_chunk_10k": 192.96089434846007,
+    "mean_tokens_per_chunk_20k": 192.6966995342219,
+    "tokenization_seconds": 10.52390135800033
+  },
+  "indexing": {
+    "build_seconds": 7.941077338000468,
+    "save_seconds": 0.037619593999806966,
+    "load_seconds": 0.07728608999968856,
+    "index_size_mib": 96.59596061706543,
+    "artifacts": {
+      "data.csc.index.npy": {
+        "size_mib": 46.37423324584961,
+        "sha256": "8afcb10bd275b5f53f1772072d63790d977969382401ad5d00cc6201b864ebd1"
+      },
+      "indices.csc.index.npy": {
+        "size_mib": 46.37423324584961,
+        "sha256": "7f07b59f9e39c288260a7c49348522987025be03a2bb5803e695c9848fafc586"
+      },
+      "indptr.csc.index.npy": {
+        "size_mib": 1.0773162841796875,
+        "sha256": "166c145d052b3e4fb28eab55ed541a5724bf9c20faad7932327d9e68c12cbd3f"
+      },
+      "params.index.json": {
+        "size_mib": 0.000213623046875,
+        "sha256": "42f4f7adfc79195faf54e916ffb68b30075d9bca84fc1843888cc8ea50326845"
+      },
+      "vocab.index.json": {
+        "size_mib": 2.7699642181396484,
+        "sha256": "97b61ef838b190b9f322587e7d8a78cf3b8d5e1bff12ce2749c2ef9bf8dc241d"
+      }
+    }
+  }
+}

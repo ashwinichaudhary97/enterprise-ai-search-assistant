@@ -126,3 +126,74 @@ and index persistence.
 These checks establish implementation correctness for the tested
 cases. They do not constitute benchmark retrieval results or
 verification of full-model inference.
+
+## Baseline construction: 10K corpus
+
+The fixed-size dense baseline was constructed on Kaggle using one
+Tesla T4 GPU, with batch size 32 and float32 normalized embeddings.
+
+| Measurement | Result |
+| --- | ---: |
+| Document records | 10,000 |
+| Unique benchmark document IDs | 9,999 |
+| Generated chunks | 45,262 |
+| Mean chunks per document | 4.53 |
+| Single-chunk documents | 222 |
+| Multi-chunk documents | 9,778 |
+| Mean embedding input tokens | 360.82 |
+| Median embedding input tokens | 394 |
+| P95 embedding input tokens | 407 |
+| Maximum embedding input tokens | 482 |
+| Total embedding input tokens | 16,331,488 |
+| Chunking time | 88.63 s |
+| Embedding generation time | 1,072.73 s |
+| Embedding throughput | 42.19 chunks/s |
+| Peak allocated GPU memory | 0.98 GiB |
+| Peak reserved GPU memory | 1.30 GiB |
+| FAISS construction time | 0.19 s |
+| Artifact save time | 0.57 s |
+| Artifact reload time | 0.53 s |
+| Total measured construction time | 1,162.12 s |
+| FAISS index size | 132.60 MiB |
+| Chunk metadata size | 29.94 MiB |
+| Combined artifact size | 162.55 MiB |
+
+Construction time includes chunking, embedding generation, index
+construction and artifact persistence. It excludes environment setup,
+model loading, artifact reload and subsequent evaluation.
+
+All document records were represented in the generated chunks.
+Character-offset coverage, unique chunk identifiers, embedding input
+limits, vector normalization and persisted metadata alignment passed
+verification.
+
+The construction environment used PyTorch 2.11.0+cu130,
+Transformers 4.57.6, Sentence Transformers 5.7.0,
+Hugging Face Hub 0.36.2, FAISS CPU 1.16.1 and NumPy 2.1.3.
+The local CPU environment uses a separate PyTorch build.
+
+The index was constructed using repository commit
+`9bd92749306c0e4a904c37e2f3920abde29d98fb`.
+
+## Retrieval evaluation methodology
+
+Retrieval evaluation uses ir-measures 0.4.3 with binary document-level
+relevance judgments from the benchmark's expected_doc_ids annotations.
+
+- Retrieve at most 100 ranked chunks per question.
+- Deduplicate original document IDs while preserving first occurrence.
+- Do not retrieve additional chunks to fill the document ranking.
+- Evaluate Recall, Precision, Hit Rate, MRR and nDCG at 5, 10, 20, 50
+  and 100.
+- Precision uses the requested cutoff as its denominator, even when
+  fewer unique documents are retrieved.
+- Aggregate metrics are macro-averaged across eligible questions.
+- Questions without annotated evidence are excluded from retrieval
+  metrics, not treated as negative relevance judgments.
+- Report category-level metrics and retain per-query results.
+- Measure sequential retrieval-call latency, including query embedding,
+  search and ranked metadata retrieval.
+- Model initialization and index loading are measured separately.
+
+The evaluation implementation passed 10 additional correctness and
+integration tests, bringing the local test suite to 34 passing tests.

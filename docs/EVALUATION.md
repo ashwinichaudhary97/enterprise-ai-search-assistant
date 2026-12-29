@@ -271,9 +271,9 @@ benchmark scores or held-out answer accuracy.
 
 - Construction commit: `9bd92749306c0e4a904c37e2f3920abde29d98fb`
 - Evaluation commit: `a6410ee0f43e8b961ad09f25f69ba6cb92d5c81a`
-- [Aggregate metrics](../evaluation/results/baseline_dense_fixed_10k/aggregate_metrics.json)
-- [Category metrics](../evaluation/results/baseline_dense_fixed_10k/category_metrics.csv)
-- [Construction manifest](../evaluation/results/baseline_dense_fixed_10k/baseline_manifest.json)
+- [Aggregate metrics](../evaluation/results/historical_experiments/baseline_dense_fixed_10k/aggregate_metrics.json)
+- [Category metrics](../evaluation/results/historical_experiments/baseline_dense_fixed_10k/category_metrics.csv)
+- [Construction manifest](../evaluation/results/historical_experiments/baseline_dense_fixed_10k/baseline_manifest.json)
 
 ## Dense baseline corpus scaling: 10K versus 20K
 
@@ -379,8 +379,8 @@ as deployed application or end-to-end generation latency.
 
 Measured artifacts:
 
-- [10K baseline results](../evaluation/results/baseline_dense_fixed_10k/)
-- [20K baseline results](../evaluation/results/baseline_dense_fixed_20k/)
+- [10K baseline results](../evaluation/results/historical_experiments/baseline_dense_fixed_10k/)
+- [20K baseline results](../evaluation/results/selected_20k/baseline_dense_fixed_20k/)
 
 ## BM25 lexical retrieval
 
@@ -487,8 +487,8 @@ GPU synchronization. These are not deployment latencies.
 
 Measured artifacts:
 
-- [10K BM25 results](../evaluation/results/bm25_fixed_10k/)
-- [20K BM25 results](../evaluation/results/bm25_fixed_20k/)
+- [10K BM25 results](../evaluation/results/historical_experiments/bm25_fixed_10k/)
+- [20K BM25 results](../evaluation/results/historical_experiments/bm25_fixed_20k/)
 
 ## Hybrid retrieval with reciprocal rank fusion
 
@@ -1082,10 +1082,10 @@ evaluation remain pending.
 
 ### Reproducible evidence
 
-- [Reranking decision](../evaluation/results/reranking_comparison/decision_summary.json)
-- [Complete depth comparison](../evaluation/results/reranking_comparison/depth_comparison/depth_quality_comparison.csv)
-- [Category comparison](../evaluation/results/reranking_comparison/depth_comparison/depth_category_comparison.csv)
-- [Shared scoring manifest](../evaluation/results/reranking_comparison/scoring_manifest.json)
+- [Reranking decision](../evaluation/results/historical_experiments/reranking_comparison/decision_summary.json)
+- [Complete depth comparison](../evaluation/results/historical_experiments/reranking_comparison/depth_comparison/depth_quality_comparison.csv)
+- [Category comparison](../evaluation/results/historical_experiments/reranking_comparison/depth_comparison/depth_category_comparison.csv)
+- [Shared scoring manifest](../evaluation/results/historical_experiments/reranking_comparison/scoring_manifest.json)
 - [Failure log](FAILURE_LOG.md)
 
 Aggregate metrics, category metrics and experiment
@@ -1211,10 +1211,10 @@ these investigations.
 
 ### Reproducible evidence
 
-- [Online CPU comparison](../evaluation/results/retrieval_feasibility/online_cpu_comparison.csv)
-- [CPU feasibility summary](../evaluation/results/retrieval_feasibility/cpu_feasibility_summary.csv)
-- [Memory audit](../evaluation/results/retrieval_feasibility/memory_audit.json)
-- [Feasibility manifest](../evaluation/results/retrieval_feasibility/feasibility_manifest.json)
+- [Online CPU comparison](../evaluation/results/historical_experiments/retrieval_feasibility/online_cpu_comparison.csv)
+- [CPU feasibility summary](../evaluation/results/historical_experiments/retrieval_feasibility/cpu_feasibility_summary.csv)
+- [Memory audit](../evaluation/results/historical_experiments/retrieval_feasibility/memory_audit.json)
+- [Feasibility manifest](../evaluation/results/historical_experiments/retrieval_feasibility/feasibility_manifest.json)
 
 ## Frozen retrieval configurations
 
@@ -1444,9 +1444,9 @@ BM25-to-dense weight ratio of 9:1, and no reranker.
 
 ### Reproducible evidence
 
-- [Held-out summary](../evaluation/results/heldout/heldout_summary.csv)
-- [Evaluation manifest](../evaluation/results/heldout/evaluation_manifest.json)
-- [Paired improvement analysis](../evaluation/results/heldout/analysis/baseline_final_comparison.csv)
-- [Category comparison](../evaluation/results/heldout/analysis/category_comparison.csv)
-- [Evidence failure analysis](../evaluation/results/heldout/analysis/failure_summary.csv)
-- [Final retrieval decision](../evaluation/results/heldout/analysis/final_retrieval_decision.json)
+- [Held-out summary](../evaluation/results/historical_experiments/heldout/heldout_summary.csv)
+- [Evaluation manifest](../evaluation/results/historical_experiments/heldout/evaluation_manifest.json)
+- [Paired improvement analysis](../evaluation/results/historical_experiments/heldout/analysis/baseline_final_comparison.csv)
+- [Category comparison](../evaluation/results/historical_experiments/heldout/analysis/category_comparison.csv)
+- [Evidence failure analysis](../evaluation/results/historical_experiments/heldout/analysis/failure_summary.csv)
+- [Final retrieval decision](../evaluation/results/historical_experiments/heldout/analysis/final_retrieval_decision.json)

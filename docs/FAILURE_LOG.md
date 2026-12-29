@@ -110,4 +110,4 @@ and model-loading requirements from the retained pipeline.
 
 Held-out evaluation remains pending.
 
-**Evidence:** [Consolidated reranking decision](../evaluation/results/reranking_comparison/decision_summary.json).
+**Evidence:** [Consolidated reranking decision](../evaluation/results/historical_experiments/reranking_comparison/decision_summary.json).

@@ -111,3 +111,30 @@ and model-loading requirements from the retained pipeline.
 Held-out evaluation remains pending.
 
 **Evidence:** [Consolidated reranking decision](../evaluation/results/historical_experiments/reranking_comparison/decision_summary.json).
+
+## F003 - Historical notebook triggered repository lint checks
+
+### Problem
+
+GitHub Actions run 52622649105 failed after committing the
+historical retrieval experiment notebook.
+
+### Cause
+
+Ruff included the archived notebook in application lint checks.
+The notebook contained 79 lint findings, including repeated
+imports and import-order violations from incremental experiments.
+
+### Resolution
+
+Exclude only the historical retrieval notebook from Ruff
+linting and formatting. Preserve its executed source, recorded
+outputs and measured results.
+
+Continue enforcing lint, formatting and tests for application
+source code.
+
+Validate notebook JSON and Python syntax separately.
+
+No retrieval configuration, benchmark result or runtime
+artifact was modified.

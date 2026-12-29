@@ -381,3 +381,39 @@ Measured artifacts:
 
 - [10K baseline results](../evaluation/results/baseline_dense_fixed_10k/)
 - [20K baseline results](../evaluation/results/baseline_dense_fixed_20k/)
+
+## BM25 lexical retrieval
+
+BM25S 0.3.18 provides sparse lexical indexing, ranked retrieval
+and native index persistence over the existing chunk metadata.
+
+| Parameter | Configuration |
+|---|---|
+| Library | BM25S 0.3.18 |
+| Scoring method | Lucene BM25 |
+| k1 | 1.5 |
+| b | 0.75 |
+| Searchable text | Document title and chunk content |
+| Tokenization | BM25S lowercase tokenization |
+| Stopword removal | Disabled |
+| Stemming | Disabled |
+| Candidate depth | 100 |
+| Zero-score candidates | Excluded |
+| Primary metric | Recall@5 |
+
+The lexical retriever returns the same chunk metadata, score
+and rank fields as the dense retriever.
+
+Tokenization can be shared across nested corpora, while separate
+BM25 indexes retain corpus-specific term and length statistics.
+
+The initial configuration is not tuned. Its retrieval quality
+will be measured against the existing dense baselines using
+the same eligible development questions.
+
+Nine additional application-specific tests passed, bringing
+the local suite to 43 passing tests in 29.94 seconds.
+
+Index-count validation alone does not establish metadata ordering.
+Index construction and artifact verification must preserve the
+original chunk ordering.

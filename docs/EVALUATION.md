@@ -76,3 +76,53 @@ The preparation implementation is available in
 
 Corpus construction completed in 70.00 seconds on Kaggle.
 Saved artifact validation completed in 2.01 seconds.
+
+## Dense retrieval baseline
+
+The initial retrieval implementation uses reusable Python modules
+for document chunking, embedding generation, persistent vector
+indexing, and ranked search.
+
+| Parameter | Configuration |
+|---|---|
+| Embedding model | BAAI/bge-base-en-v1.5 |
+| Model revision | a5beb1e3e68b9ab74eb54cfd186867f64f240e1a |
+| Embedding dimension | 768 |
+| Maximum input length | 512 tokens |
+| Baseline chunk size | 384 content tokens |
+| Chunk overlap | 64 tokens |
+| Maximum title budget | 96 tokens |
+| Embedding normalization | L2 |
+| Vector index | FAISS IndexFlatIP |
+| Candidate depth | 100 |
+| Evaluation cutoffs | 5, 10, 20, 50, 100 |
+
+The chunking implementation preserves original document text using
+tokenizer character offsets. Chunk identifiers derive from unique
+record identifiers, while original benchmark document identifiers
+are retained for document-level relevance evaluation.
+
+Document titles are included in embedding inputs within the model
+token budget. Search queries use the BGE retrieval instruction.
+
+Normalized float32 embeddings are indexed using exact inner-product
+search, equivalent to cosine similarity for normalized vectors.
+
+FAISS indexes and chunk metadata are persisted separately using
+native FAISS serialization and Parquet.
+
+The configuration is recorded in
+[retrieval_config.json](../evaluation/retrieval_config.json).
+
+### Implementation verification
+
+The local test suite passed 24 tests, including 12 dataset tests
+and 12 retrieval tests, in 17.99 seconds.
+
+Retrieval tests cover actual tokenizer behavior, chunk identity,
+token limits, embedding configuration, synthetic-vector ranking,
+and index persistence.
+
+These checks establish implementation correctness for the tested
+cases. They do not constitute benchmark retrieval results or
+verification of full-model inference.

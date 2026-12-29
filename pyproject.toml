@@ -3,9 +3,13 @@ name = "enterprise-ai-search-assistant"
 version = "0.1.0"
 requires-python = ">=3.11,<3.12"
 dependencies = [
-    "huggingface-hub==1.33.0",
+    "faiss-cpu>=1.10,<2",
+    "huggingface-hub>=0.34,<1",
     "pandas==2.3.3",
     "pyarrow==23.0.1",
+    "sentence-transformers>=5,<6",
+    "torch>=2.16.0",
+    "transformers>=4.48,<5",
 ]
 
 [dependency-groups]
@@ -18,10 +22,18 @@ dev = [
 target-version = "py311"
 line-length = 100
 
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
 [tool.ruff.lint]
 select = ["E4", "E7", "E9", "F", "I"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-q"
+
+[tool.uv.sources]
+torch = { index = "pytorch-cpu" }
 

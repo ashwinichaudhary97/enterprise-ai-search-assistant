@@ -197,3 +197,80 @@ relevance judgments from the benchmark's expected_doc_ids annotations.
 
 The evaluation implementation passed 10 additional correctness and
 integration tests, bringing the local test suite to 34 passing tests.
+
+## Dense baseline retrieval results: 10K development corpus
+
+The fixed-token dense baseline was evaluated on 329 eligible
+development questions. Twenty-one questions without annotated
+document evidence were excluded from retrieval metrics.
+
+| Cutoff | Recall | Precision | Hit Rate | MRR | nDCG |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 5 | 0.7223 | 0.2061 | 0.7660 | 0.6901 | 0.6832 |
+| 10 | 0.7976 | 0.1179 | 0.8298 | 0.6987 | 0.7059 |
+| 20 | 0.8226 | 0.0619 | 0.8480 | 0.7000 | 0.7135 |
+| 50 | 0.8764 | 0.0265 | 0.8936 | 0.7016 | 0.7256 |
+| 100 | 0.8894 | 0.0134 | 0.9058 | 0.7018 | 0.7279 |
+
+### Category-level performance
+
+| Question category | Questions | Recall@5 | Recall@10 | Recall@100 | nDCG@10 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| semantic | 88 | 0.4545 | 0.5455 | 0.7273 | 0.4052 |
+| completeness | 14 | 0.4579 | 0.5639 | 0.6901 | 0.5554 |
+| project_related | 28 | 0.7045 | 0.8399 | 0.9264 | 0.8067 |
+| conflicting_info | 14 | 0.8571 | 0.8571 | 0.9286 | 0.8514 |
+| basic | 122 | 0.8115 | 0.8852 | 0.9590 | 0.7815 |
+| constrained | 21 | 0.9762 | 1.0000 | 1.0000 | 0.9767 |
+| miscellaneous | 14 | 1.0000 | 1.0000 | 1.0000 | 0.9736 |
+| intra_document_reasoning | 28 | 0.9286 | 1.0000 | 1.0000 | 0.8859 |
+
+### Retrieval latency and candidate coverage
+
+| Measurement | Result |
+| --- | ---: |
+| Mean retrieval latency | 30.28 ms |
+| P50 retrieval latency | 29.79 ms |
+| P95 retrieval latency | 34.50 ms |
+| Mean retrieved chunks | 100.00 |
+| Mean unique documents | 65.89 |
+| Evaluation time | 10.25 s |
+
+Latency was measured using sequential queries on Kaggle with
+GPU-assisted query embeddings and CPU FAISS search.
+Three warm-up queries were excluded. Measurements include
+minor synchronization and progress-reporting overhead.
+These are not CPU deployment or end-to-end generation latencies.
+
+### Evidence coverage and observed limitations
+
+| Candidate evidence coverage | Questions |
+| --- | ---: |
+| No annotated evidence | 31 |
+| Partial annotated evidence | 14 |
+| All annotated evidence | 284 |
+
+43 questions had additional annotated evidence
+beyond the first ten unique ranked documents.
+The Recall@100 minus Recall@10 gap was 9.18
+percentage points.
+
+Semantic and completeness questions had the lowest Recall@10.
+The results indicate both candidate-generation and ranking
+limitations. They do not establish the root cause of either.
+
+The mean unique document count indicates repeated document
+IDs within the fixed chunk candidate pool. These additional
+chunks may contain complementary evidence.
+
+The results are development-set, document-level measurements
+on a benchmark-conditioned subset, not official full-corpus
+benchmark scores or held-out answer accuracy.
+
+### Reproducibility
+
+- Construction commit: `9bd92749306c0e4a904c37e2f3920abde29d98fb`
+- Evaluation commit: `a6410ee0f43e8b961ad09f25f69ba6cb92d5c81a`
+- [Aggregate metrics](../evaluation/results/baseline_dense_fixed_10k/aggregate_metrics.json)
+- [Category metrics](../evaluation/results/baseline_dense_fixed_10k/category_metrics.csv)
+- [Construction manifest](../evaluation/results/baseline_dense_fixed_10k/baseline_manifest.json)

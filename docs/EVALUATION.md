@@ -489,3 +489,47 @@ Measured artifacts:
 
 - [10K BM25 results](../evaluation/results/bm25_fixed_10k/)
 - [20K BM25 results](../evaluation/results/bm25_fixed_20k/)
+
+## Hybrid retrieval with reciprocal rank fusion
+
+Dense and BM25 chunk rankings are combined using reciprocal
+rank fusion (RRF). Raw cosine similarity and BM25 scores are
+not directly compared or normalized.
+
+| Parameter | Initial configuration |
+|---|---|
+| Fusion method | Reciprocal rank fusion |
+| Smoothing constant | 60 |
+| Dense weight | 1.0 |
+| BM25 weight | 1.0 |
+| Dense candidate depth | 100 |
+| BM25 candidate depth | 100 |
+| Maximum candidate union | 200 |
+| Fused candidate depth | 100 |
+| Fusion identity | chunk_id |
+| Evaluation identity | doc_id |
+| Tie-breaking | Best individual rank, then chunk ID |
+
+Each retriever contributes its weight divided by the sum of
+the smoothing constant and the candidate's one-based rank.
+Missing candidates contribute zero.
+
+Fusion operates on chunk identifiers. Document-level
+deduplication occurs afterward during benchmark evaluation.
+
+The implementation reuses existing Pandas operations and
+introduces no additional dependencies.
+
+Existing BM25 chunk rankings are retained for fusion experiments.
+Dense query embeddings can be shared across the nested corpora.
+Document embeddings and indexes do not need to be regenerated.
+
+Cached fusion latency must be distinguished from complete
+hybrid retrieval latency.
+
+Ten additional application-specific tests passed, bringing
+the local suite to 53 passing tests in 22.81 seconds.
+
+Hybrid retrieval is an experimental configuration. Its
+inclusion in the final application depends on measured
+Recall@5 and acceptable engineering costs.

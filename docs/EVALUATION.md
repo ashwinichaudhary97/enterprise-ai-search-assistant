@@ -1215,3 +1215,82 @@ these investigations.
 - [CPU feasibility summary](../evaluation/results/retrieval_feasibility/cpu_feasibility_summary.csv)
 - [Memory audit](../evaluation/results/retrieval_feasibility/memory_audit.json)
 - [Feasibility manifest](../evaluation/results/retrieval_feasibility/feasibility_manifest.json)
+
+## Frozen retrieval configurations
+
+The retrieval configurations were frozen after evaluating
+34 development configurations and completing online
+GPU-assisted and CPU-only retrieval validation.
+
+The freeze precedes held-out retrieval evaluation.
+
+| Corpus | Dense baseline Recall@5 | Final hybrid Recall@5 | Improvement |
+| --- | ---: | ---: | ---: |
+| 10K | 72.2297% | 89.4844% | +17.2547 pp |
+| 20K | 68.7618% | 85.2442% | +16.4825 pp |
+
+Both final configurations exceed the strict development
+Recall@5 minimum of 83%.
+
+The 20K recursive weighted hybrid configuration is the
+selected deployment target under the development-based
+corpus selection policy. The 10K configuration is retained
+for comparative evaluation.
+
+The tested cross-encoder reranker is disabled.
+
+### Frozen settings
+
+- Fixed token-window chunking for the original baselines.
+- Recursive chunking for the retained configurations.
+- Content token budget of 384 and target overlap of 64.
+- Pinned BGE-base-en-v1.5 model revision.
+- Normalized 768-dimensional embeddings.
+- Exact FAISS IndexFlatIP dense retrieval.
+- Lucene BM25 with k1=1.5 and b=0.75.
+- Candidate depth of 100 per retrieval method.
+- Weighted reciprocal rank fusion with smoothing of 60.
+- BM25-to-dense weights of 4:1 for 10K and 9:1 for 20K.
+- Maximum final candidate depth of 100 chunks.
+- No cross-encoder reranking.
+
+### Held-out evaluation protocol
+
+The four frozen configurations will be evaluated on
+141 eligible questions from the 150-question held-out
+split.
+
+Recall@5 is the sole primary retrieval metric.
+Ranked chunks are deduplicated by benchmark document ID
+before applying document-level evaluation cutoffs.
+
+The held-out results will not determine retrieval
+configuration or corpus selection.
+
+The nested corpora are benchmark-conditioned because
+evidence IDs from both question splits were preserved
+during corpus construction. The evaluation measures
+unseen-query generalization over those corpora, not
+official full-corpus benchmark performance.
+
+### Artifact provenance and deployment limitations
+
+The frozen manifest records exact model revisions,
+dataset identity, corpus fingerprints, ordered chunk
+fingerprints and SHA256 identities for 20 artifact files.
+
+The artifact checksums were generated in Kaggle and
+will be revalidated before held-out retrieval.
+
+Hosting platform compatibility remains unverified,
+and reliable peak process RSS has not been established.
+
+Any subsequent corpus change required by an actual
+hosting constraint must be documented independently
+of held-out retrieval quality.
+
+- [Frozen retrieval configuration](../evaluation/frozen_retrieval_config.json)
+
+Manifest SHA256: `52c8d79c7f81fa66966323f2c69f5450c313b9927673388511a3872eb908ea99`
+
+Source repository commit: `65a75cfdf840c04c8434d7e3fe16f54f34ad0938`

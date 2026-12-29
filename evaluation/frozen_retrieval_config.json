@@ -1,0 +1,384 @@
+{
+  "configuration_frozen": true,
+  "configurations": {
+    "baseline_dense_fixed_10k": {
+      "artifact_files": [
+        {
+          "relative_path": "baseline_10k/index.faiss",
+          "sha256": "47b8393fcbe6617fd6b15a7f40d4bcf0373668379e1721a07937fe89444e8552",
+          "size_bytes": 139044909
+        },
+        {
+          "relative_path": "baseline_10k/chunks.parquet",
+          "sha256": "6c2c6827f57e3fcc5b801c0dfa5ee0d49b46e9ee85aad245ba6d40ef8094f597",
+          "size_bytes": 31397946
+        }
+      ],
+      "artifact_total_bytes": 170442855,
+      "chunking": {
+        "content_token_budget": 384,
+        "max_embedding_input_tokens": 512,
+        "max_title_tokens": 96,
+        "strategy": "fixed",
+        "target_overlap_tokens": 64
+      },
+      "corpus": "10k",
+      "corpus_record_id_sha256": "fa47157cf1686f1e3e8a369afa807bdc2073167444abdf0f5877a52850e2dfc7",
+      "corpus_records": 10000,
+      "dense_retrieval": {
+        "candidate_k": 100,
+        "directory": "baseline_10k",
+        "index_type": "IndexFlatIP"
+      },
+      "development_recall_at_100": 0.8893641144401023,
+      "development_recall_at_5": 0.7222970039079462,
+      "embedding": {
+        "dimension": 768,
+        "model_id": "BAAI/bge-base-en-v1.5",
+        "normalize_embeddings": true,
+        "query_instruction": "Represent this sentence for searching relevant passages: ",
+        "revision": "a5beb1e3e68b9ab74eb54cfd186867f64f240e1a"
+      },
+      "experiment": "baseline_dense_fixed_10k",
+      "final_candidate_k": 100,
+      "fusion": {
+        "bm25_weight": 0.0,
+        "dense_weight": 1.0,
+        "enabled": false,
+        "method": null,
+        "smoothing": null
+      },
+      "indexed_chunks": 45262,
+      "lexical_retrieval": {
+        "b": null,
+        "candidate_k": 0,
+        "directory": null,
+        "enabled": false,
+        "k1": null,
+        "lowercase": null,
+        "method": null,
+        "stemmer": null,
+        "stopwords": null
+      },
+      "ordered_chunk_id_sha256": "21a632d8d68316692904da9d3a9fb41d9135f3ce13e2dc782d49804c912356f4",
+      "reranking_depth": 0,
+      "role": "baseline",
+      "unique_benchmark_document_ids": 9999
+    },
+    "baseline_dense_fixed_20k": {
+      "artifact_files": [
+        {
+          "relative_path": "baseline_20k/index.faiss",
+          "sha256": "fd13a7fa56bc2c2a7eeb520ec233c592ef2cca0878dfcb539d256799b9b0de1b",
+          "size_bytes": 276347949
+        },
+        {
+          "relative_path": "baseline_20k/chunks.parquet",
+          "sha256": "53f4f15359af0ede1b264a6ce5454484476bcd1780d0d20566e5ef91176855e7",
+          "size_bytes": 62109454
+        }
+      ],
+      "artifact_total_bytes": 338457403,
+      "chunking": {
+        "content_token_budget": 384,
+        "max_embedding_input_tokens": 512,
+        "max_title_tokens": 96,
+        "strategy": "fixed",
+        "target_overlap_tokens": 64
+      },
+      "corpus": "20k",
+      "corpus_record_id_sha256": "2a587f3b56917615d2ff6d3d632f59290f764af112851ae2abf35ae30a8d150c",
+      "corpus_records": 20000,
+      "dense_retrieval": {
+        "candidate_k": 100,
+        "directory": "baseline_20k",
+        "index_type": "IndexFlatIP"
+      },
+      "development_recall_at_100": 0.8670321320017369,
+      "development_recall_at_5": 0.687617600231582,
+      "embedding": {
+        "dimension": 768,
+        "model_id": "BAAI/bge-base-en-v1.5",
+        "normalize_embeddings": true,
+        "query_instruction": "Represent this sentence for searching relevant passages: ",
+        "revision": "a5beb1e3e68b9ab74eb54cfd186867f64f240e1a"
+      },
+      "experiment": "baseline_dense_fixed_20k",
+      "final_candidate_k": 100,
+      "fusion": {
+        "bm25_weight": 0.0,
+        "dense_weight": 1.0,
+        "enabled": false,
+        "method": null,
+        "smoothing": null
+      },
+      "indexed_chunks": 89957,
+      "lexical_retrieval": {
+        "b": null,
+        "candidate_k": 0,
+        "directory": null,
+        "enabled": false,
+        "k1": null,
+        "lowercase": null,
+        "method": null,
+        "stemmer": null,
+        "stopwords": null
+      },
+      "ordered_chunk_id_sha256": "272fd3804add69d1f24622dc04ce43dddb75d5441d65243d9453589dc259e491",
+      "reranking_depth": 0,
+      "role": "baseline",
+      "unique_benchmark_document_ids": 19999
+    },
+    "hybrid_recursive_10k": {
+      "artifact_files": [
+        {
+          "relative_path": "dense_recursive_10k/index.faiss",
+          "sha256": "7f7d0bf28c2dcadae28b1dbcea9336cb180f6c09d8bce68528a458f17b318497",
+          "size_bytes": 144537645
+        },
+        {
+          "relative_path": "dense_recursive_10k/chunks.parquet",
+          "sha256": "512c0e05d84e03c276c58d3481c561aa720b5fb381d4a578c46387f1a41d59d6",
+          "size_bytes": 30898723
+        },
+        {
+          "relative_path": "bm25_recursive_10k/bm25_manifest.json",
+          "sha256": "9e6753f72af0a89e0c9d869351b4953ab22817527667617d2dc0d663de176b7c",
+          "size_bytes": 3896
+        },
+        {
+          "relative_path": "bm25_recursive_10k/data.csc.index.npy",
+          "sha256": "0587ed2d75984e54d2bf257e8f54eb1826b3e431002f68bcb5a6aabe28da6aca",
+          "size_bytes": 23098036
+        },
+        {
+          "relative_path": "bm25_recursive_10k/indices.csc.index.npy",
+          "sha256": "b2cf49dd16c5f4485cb92d69998b3fffa17042f3aa25ca2e4c76ba377f7bfdd8",
+          "size_bytes": 23098036
+        },
+        {
+          "relative_path": "bm25_recursive_10k/indptr.csc.index.npy",
+          "sha256": "0b5cc4c420b0932cbbc1a8842ad0c2dcf747d5968a8cfc0629d530c0de13960f",
+          "size_bytes": 1102336
+        },
+        {
+          "relative_path": "bm25_recursive_10k/params.index.json",
+          "sha256": "f0f1bf5dc6addb53001e33fc941a868ed4c7439094da40eb383b8b426d1d8f30",
+          "size_bytes": 224
+        },
+        {
+          "relative_path": "bm25_recursive_10k/vocab.index.json",
+          "sha256": "944f123d7395677eea67541a9092e06cdf3ee048c30978566c3fdd40862f6cb1",
+          "size_bytes": 2840263
+        }
+      ],
+      "artifact_total_bytes": 225579159,
+      "chunking": {
+        "content_token_budget": 384,
+        "max_embedding_input_tokens": 512,
+        "max_title_tokens": 96,
+        "strategy": "recursive",
+        "target_overlap_tokens": 64
+      },
+      "corpus": "10k",
+      "corpus_record_id_sha256": "fa47157cf1686f1e3e8a369afa807bdc2073167444abdf0f5877a52850e2dfc7",
+      "corpus_records": 10000,
+      "dense_retrieval": {
+        "candidate_k": 100,
+        "directory": "dense_recursive_10k",
+        "index_type": "IndexFlatIP"
+      },
+      "development_recall_at_100": 0.9767911419887103,
+      "development_recall_at_5": 0.8948436821537125,
+      "embedding": {
+        "dimension": 768,
+        "model_id": "BAAI/bge-base-en-v1.5",
+        "normalize_embeddings": true,
+        "query_instruction": "Represent this sentence for searching relevant passages: ",
+        "revision": "a5beb1e3e68b9ab74eb54cfd186867f64f240e1a"
+      },
+      "experiment": "hybrid_recursive_10k",
+      "final_candidate_k": 100,
+      "fusion": {
+        "bm25_weight": 4.0,
+        "dense_weight": 1.0,
+        "enabled": true,
+        "method": "rrf",
+        "smoothing": 60
+      },
+      "indexed_chunks": 47050,
+      "lexical_retrieval": {
+        "b": 0.75,
+        "candidate_k": 100,
+        "directory": "bm25_recursive_10k",
+        "enabled": true,
+        "k1": 1.5,
+        "lowercase": true,
+        "method": "lucene",
+        "stemmer": null,
+        "stopwords": null
+      },
+      "ordered_chunk_id_sha256": "ef383fda77efc7706e21c523a0858352e15ab2d45e445bb237e321ef9c618e5b",
+      "reranking_depth": 0,
+      "role": "final",
+      "unique_benchmark_document_ids": 9999
+    },
+    "hybrid_recursive_20k": {
+      "artifact_files": [
+        {
+          "relative_path": "dense_recursive_20k/index.faiss",
+          "sha256": "d7c9080198d4b1a140252268b2c2d18b81e39fe2ae7aa890fd295e015cd0ef71",
+          "size_bytes": 286927917
+        },
+        {
+          "relative_path": "dense_recursive_20k/chunks.parquet",
+          "sha256": "e5d72b57721b3ca3bcbd3a53e99824a9933547590269793baebba544b2acd3c5",
+          "size_bytes": 61097418
+        },
+        {
+          "relative_path": "bm25_recursive_20k/bm25_manifest.json",
+          "sha256": "fbe15afca0a7380761c34380f833b56fd1056e6781ed14919ac0c605a0d490e6",
+          "size_bytes": 3899
+        },
+        {
+          "relative_path": "bm25_recursive_20k/data.csc.index.npy",
+          "sha256": "a25b5f80ae329fcf14bf3e56ca871609605284a0c36322719056b3ae246bb79e",
+          "size_bytes": 45905572
+        },
+        {
+          "relative_path": "bm25_recursive_20k/indices.csc.index.npy",
+          "sha256": "00c54cd928ce59ae525552fa81d0e558d649cf130cf4638b20a4c4c2d3c050c2",
+          "size_bytes": 45905572
+        },
+        {
+          "relative_path": "bm25_recursive_20k/indptr.csc.index.npy",
+          "sha256": "d50db6136422df4601007546dadaf4617489e5ebcbb786f26171cd991e978a07",
+          "size_bytes": 1102344
+        },
+        {
+          "relative_path": "bm25_recursive_20k/params.index.json",
+          "sha256": "a9d00c234454101cabb726cbbe65b7590b1b55ab9274789bdd78830a465cb44d",
+          "size_bytes": 224
+        },
+        {
+          "relative_path": "bm25_recursive_20k/vocab.index.json",
+          "sha256": "944f123d7395677eea67541a9092e06cdf3ee048c30978566c3fdd40862f6cb1",
+          "size_bytes": 2840263
+        }
+      ],
+      "artifact_total_bytes": 443783209,
+      "chunking": {
+        "content_token_budget": 384,
+        "max_embedding_input_tokens": 512,
+        "max_title_tokens": 96,
+        "strategy": "recursive",
+        "target_overlap_tokens": 64
+      },
+      "corpus": "20k",
+      "corpus_record_id_sha256": "2a587f3b56917615d2ff6d3d632f59290f764af112851ae2abf35ae30a8d150c",
+      "corpus_records": 20000,
+      "dense_retrieval": {
+        "candidate_k": 100,
+        "directory": "dense_recursive_20k",
+        "index_type": "IndexFlatIP"
+      },
+      "development_recall_at_100": 0.9663808076422057,
+      "development_recall_at_5": 0.8524424663482414,
+      "embedding": {
+        "dimension": 768,
+        "model_id": "BAAI/bge-base-en-v1.5",
+        "normalize_embeddings": true,
+        "query_instruction": "Represent this sentence for searching relevant passages: ",
+        "revision": "a5beb1e3e68b9ab74eb54cfd186867f64f240e1a"
+      },
+      "experiment": "hybrid_recursive_20k",
+      "final_candidate_k": 100,
+      "fusion": {
+        "bm25_weight": 9.0,
+        "dense_weight": 1.0,
+        "enabled": true,
+        "method": "rrf",
+        "smoothing": 60
+      },
+      "indexed_chunks": 93401,
+      "lexical_retrieval": {
+        "b": 0.75,
+        "candidate_k": 100,
+        "directory": "bm25_recursive_20k",
+        "enabled": true,
+        "k1": 1.5,
+        "lowercase": true,
+        "method": "lucene",
+        "stemmer": null,
+        "stopwords": null
+      },
+      "ordered_chunk_id_sha256": "c51bfe6c428adc9ab0bd5af313da21474676eac0517093e366b22bb47de70b3b",
+      "reranking_depth": 0,
+      "role": "final",
+      "unique_benchmark_document_ids": 19999
+    }
+  },
+  "dataset_manifest_sha256": "1f746a3a4388fbd8c43604fa45f3f66e4a9db18122f3ab236348695aa86dd4fe",
+  "evaluation_protocol": {
+    "benchmark": "onyx-dot-app/EnterpriseRAG-Bench",
+    "benchmark_conditioned_corpus": true,
+    "corpus_sampling": "nested_evidence_preserving_source_stratified",
+    "dataset_revision": "69916e31c68aa5963c00248fd7f0bc12d04fd235",
+    "deduplicate_document_ids": true,
+    "deduplication_order": "first_occurrence_in_ranked_chunks",
+    "development_eligible_questions": 329,
+    "development_questions": 350,
+    "evaluation_cutoffs": [
+      5,
+      10,
+      20,
+      50,
+      100
+    ],
+    "evaluation_unit": "benchmark_document_id",
+    "exclude_questions_without_evidence_ids": true,
+    "heldout_configurations": [
+      "baseline_dense_fixed_10k",
+      "baseline_dense_fixed_20k",
+      "hybrid_recursive_10k",
+      "hybrid_recursive_20k"
+    ],
+    "heldout_eligible_questions": 141,
+    "heldout_evaluation_performed": false,
+    "heldout_questions": 150,
+    "heldout_used_for_configuration_selection": false,
+    "heldout_used_for_corpus_selection": false,
+    "maximum_ranked_chunks": 100,
+    "metric_aggregation": "macro_average",
+    "metrics": [
+      "recall",
+      "precision",
+      "hit_rate",
+      "mrr",
+      "ndcg"
+    ],
+    "minimum_development_recall_at_5": 0.83,
+    "minimum_threshold_is_strict": true,
+    "official_full_corpus_evaluation": false,
+    "post_heldout_retrieval_tuning_planned": false,
+    "primary_metric": "recall@5",
+    "relevance_annotations": "binary"
+  },
+  "heldout_evaluation_performed": false,
+  "schema_version": 1,
+  "selection": {
+    "both_corpora_exceed_minimum": true,
+    "comparison_configuration": "hybrid_recursive_10k",
+    "deployment_resource_constraint_exception": "A later corpus change requires a documented hosting constraint independent of held-out quality.",
+    "development_configurations_evaluated": 34,
+    "heldout_used_for_selection": false,
+    "hosting_platform_validated": false,
+    "reliable_peak_rss_established": false,
+    "reranker_retained": false,
+    "selected_configuration": "hybrid_recursive_20k",
+    "selected_corpus": "20k",
+    "selection_basis": "development_quality_and_measured_cpu_resources",
+    "selection_policy": "Prefer 20K when both corpora exceed the strict development Recall@5 minimum, subject to deployment resource constraints."
+  },
+  "source_repository_commit": "65a75cfdf840c04c8434d7e3fe16f54f34ad0938"
+}

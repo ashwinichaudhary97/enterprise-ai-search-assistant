@@ -1,0 +1,66 @@
+{
+  "dataset_id": "onyx-dot-app/EnterpriseRAG-Bench",
+  "dataset_revision": "69916e31c68aa5963c00248fd7f0bc12d04fd235",
+  "sampling_seed": 42,
+  "sampling_method": "evidence_preserving_source_stratified",
+  "question_split_ratio": {
+    "development": 0.7,
+    "heldout": 0.3
+  },
+  "original_document_rows": 511962,
+  "original_unique_document_ids": 511958,
+  "available_records": 511956,
+  "conflict_resolution": {
+    "conflicting_ids": [
+      "dsid_6df52fdb96ae4edcb76464738bca3340",
+      "dsid_8a0c5430bac64f8da21c2cee5a7f4df5",
+      "dsid_f292876dbb47462d85997383af306490",
+      "dsid_feb1e9063ebb4947bb4f935393c01f0f"
+    ],
+    "excluded_non_evidence_ids": [
+      "dsid_8a0c5430bac64f8da21c2cee5a7f4df5",
+      "dsid_f292876dbb47462d85997383af306490",
+      "dsid_feb1e9063ebb4947bb4f935393c01f0f"
+    ],
+    "preserved_evidence_conflicts": [
+      "dsid_6df52fdb96ae4edcb76464738bca3340"
+    ],
+    "preserved_variant_record_ids": [
+      "dsid_6df52fdb96ae4edcb76464738bca3340__v1",
+      "dsid_6df52fdb96ae4edcb76464738bca3340__v2"
+    ],
+    "excluded_rows": 6
+  },
+  "required_evidence_documents": 722,
+  "required_evidence_records": 723,
+  "missing_evidence_documents": 0,
+  "corpora": {
+    "10k": {
+      "records": 10000,
+      "unique_document_ids": 9999,
+      "record_id_sha256": "fa47157cf1686f1e3e8a369afa807bdc2073167444abdf0f5877a52850e2dfc7"
+    },
+    "20k": {
+      "records": 20000,
+      "unique_document_ids": 19999,
+      "record_id_sha256": "2a587f3b56917615d2ff6d3d632f59290f764af112851ae2abf35ae30a8d150c"
+    }
+  },
+  "question_splits": {
+    "dev": {
+      "questions": 350,
+      "retrieval_eligible": 329,
+      "id_sha256": "2b804f56e560f76513a032a78278a0998fc8ea33b21cad48cc81c720a03a3147"
+    },
+    "heldout": {
+      "questions": 150,
+      "retrieval_eligible": 141,
+      "id_sha256": "8e45893c8291db087141364615b5031be5e8eaf05520492dbee4392187f7cb93"
+    }
+  },
+  "library_versions": {
+    "pandas": "2.3.3",
+    "pyarrow": "23.0.1",
+    "huggingface_hub": "1.33.0"
+  }
+}

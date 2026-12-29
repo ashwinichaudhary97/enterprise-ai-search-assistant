@@ -14,15 +14,13 @@ jobs:
     timeout-minutes: 5
 
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
 
-      - name: Set up uv
-        uses: astral-sh/setup-uv@v6
+      - uses: astral-sh/setup-uv@v6
         with:
           enable-cache: true
 
-      - name: Set up Python
+      - name: Install Python
         run: uv python install 3.11
 
       - name: Install dependencies
@@ -33,3 +31,6 @@ jobs:
 
       - name: Check formatting
         run: uv run --locked ruff format --check .
+
+      - name: Run tests
+        run: uv run --locked python -m pytest

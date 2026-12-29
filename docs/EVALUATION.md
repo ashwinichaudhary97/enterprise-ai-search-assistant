@@ -1450,3 +1450,69 @@ BM25-to-dense weight ratio of 9:1, and no reranker.
 - [Category comparison](../evaluation/results/historical_experiments/heldout/analysis/category_comparison.csv)
 - [Evidence failure analysis](../evaluation/results/historical_experiments/heldout/analysis/failure_summary.csv)
 - [Final retrieval decision](../evaluation/results/historical_experiments/heldout/analysis/final_retrieval_decision.json)
+
+## Standalone retrieval engine verification
+
+The selected 20K hybrid retrieval configuration was packaged as
+an independent persistent retrieval bundle and verified before
+application integration.
+
+The bundle contains the FAISS index, chunk metadata, BM25 index,
+and artifact provenance manifest. The embedding model is loaded
+separately using its frozen revision.
+
+The selected archive occupies approximately 423.23 MiB.
+All eight packaged artifact checksums were verified against the
+committed configuration freeze.
+
+The reusable retrieval engine in `src/engine.py` loads the
+persistent artifacts once, validates their identities and
+metadata ordering, and delegates retrieval to the existing
+dense, lexical, and weighted reciprocal rank fusion modules.
+
+The default application configuration is exclusively 20K.
+Historical corpus comparisons are retained for reproducibility.
+
+### Local CPU functional verification
+
+The selected bundle was successfully loaded and queried on a
+Windows development machine with 8 GB installed RAM.
+
+| Parameter | Observed value |
+|---|---:|
+| PyTorch version | 2.16.0+cpu |
+| PyTorch threads | 2 |
+| FAISS threads | 2 |
+| Corpus records | 20,000 |
+| Indexed chunks | 93,401 |
+| Embedding dimension | 768 |
+| Engine initialization | 11.603 s |
+| Functional retrieval checks | 3/3 passed |
+| Configurable output depth consistency | Passed |
+| Automated tests | 89 passed |
+
+Three development questions were used for functional verification.
+
+| Question ID | Retrieved chunks | Unique documents | Latency (ms) |
+|---|---:|---:|---:|
+| qst_0001 | 100 | 76 | 10351.15 |
+| qst_0003 | 100 | 67 | 499.25 |
+| qst_0004 | 100 | 33 | 773.69 |
+
+The first query was substantially slower than subsequent queries.
+First-inference initialization is a possible explanation, but the
+cause was not independently isolated.
+
+These observations establish local functional compatibility.
+They are not a formal latency benchmark, peak memory measurement,
+or replacement for the development and held-out evaluations.
+
+No held-out questions were used during functional verification.
+No document embeddings were regenerated, no indexes were rebuilt,
+and no frozen retrieval settings were changed.
+
+The embedding model emitted a nonfatal method deprecation warning.
+The evaluated implementation was retained unchanged.
+
+Public artifact redistribution permission and actual hosting
+compatibility remain separate deployment requirements.

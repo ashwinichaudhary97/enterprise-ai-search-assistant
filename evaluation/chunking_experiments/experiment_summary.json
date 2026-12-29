@@ -1,0 +1,19 @@
+{
+  "dataset_revision": "69916e31c68aa5963c00248fd7f0bc12d04fd235",
+  "repository_commit": "1055094d76c504f79224c0cfbe9aa1b31d5607b1",
+  "question_split": "development",
+  "evaluated_questions": 329,
+  "new_experiments": 12,
+  "total_project_experiments": 26,
+  "verified_aggregate_metrics": 300,
+  "total_ranked_chunks": 394800,
+  "embedding_computation": {
+    "independent_embedding_operations": 293708,
+    "nested_embedding_operations": 195361,
+    "actual_new_embeddings": 142569,
+    "avoided_embedding_operations": 151139,
+    "embedding_seconds": 3004.928497739,
+    "embedding_operations_avoided_pct": 51.45893200049028
+  },
+  "heldout_evaluation_performed": false
+}

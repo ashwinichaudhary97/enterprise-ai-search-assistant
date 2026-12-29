@@ -639,3 +639,278 @@ Aggregate metrics, category results and experiment manifests
 are retained in `evaluation/results/`. Per-query metrics,
 chunk rankings and candidate coverage remain in ignored
 local evaluation artifacts.
+
+## Alternative chunking and retrieval comparison
+
+### Experimental protocol
+
+Three chunking strategies were evaluated: fixed-token,
+recursive token-aware, and source-aware structural chunking.
+
+All strategies retained the same embedding model, target chunk
+size of 384 tokens, target overlap of 64 tokens, maximum model
+input of 512 tokens, and original document identifiers.
+
+The alternative strategies were evaluated on both nested
+10,000-record and 20,000-record corpora using the same 329
+eligible development questions.
+
+Dense and BM25 candidate depths remained 100 chunks each.
+Hybrid retrieval retained the top 100 fused chunks using
+weighted reciprocal rank fusion with smoothing constant 60.
+
+Previously selected fixed-token fusion weights were retained
+for the alternative chunking comparison:
+
+- 10K: BM25 weight 4, dense weight 1.
+- 20K: BM25 weight 9, dense weight 1.
+
+These are relative fusion weights, not candidate allocations.
+No additional weight tuning was performed for the alternative
+chunking strategies.
+
+Recall@5 remains the sole primary selection metric, calculated
+over the first five unique benchmark document IDs after
+deduplicating the ranked chunks.
+
+### Chunking characteristics
+
+| Strategy | 10K chunks | 20K chunks | Mean input tokens (10K) | Mean input tokens (20K) |
+|---|---:|---:|---:|---:|
+| Fixed-token | 45,262 | 89,957 | 360.82 | Approximately 360 |
+| Recursive | 47,050 | 93,401 | 320.51 | 320.69 |
+| Source-aware | 51,297 | 101,960 | 291.16 | 290.95 |
+
+Both alternative strategies passed original-text coverage,
+offset alignment, token-budget, nested-corpus alignment,
+and artifact checksum validation.
+
+No document required fixed-token fallback during the
+alternative chunking experiments.
+
+Source-aware chunking uses limited structural heuristics
+based on observed source formatting. It is not a complete
+parser for every enterprise document format.
+
+### Development retrieval results
+
+All values below are Recall@5 percentages.
+
+| Chunking | Retrieval | 10K | 20K |
+|---|---|---:|---:|
+| Fixed-token | Dense | 72.2297 | 68.7618 |
+| Fixed-token | BM25 | 86.4828 | 83.0803 |
+| Fixed-token | Weighted hybrid | 87.7878 | 84.5874 |
+| Recursive | Dense | 72.1326 | 67.6431 |
+| Recursive | BM25 | 86.8104 | 84.0512 |
+| Recursive | Weighted hybrid | **89.4844** | **85.2442** |
+| Source-aware | Dense | 71.4487 | 67.2276 |
+| Source-aware | BM25 | 86.2140 | 82.0769 |
+| Source-aware | Weighted hybrid | 88.6025 | 84.8001 |
+
+The fixed-token hybrid rows represent the best previously
+evaluated weights for each corpus size.
+
+Including earlier fusion-weight experiments, 26 retrieval
+configurations have been evaluated on the development set.
+
+### Leading configurations
+
+Recursive weighted hybrid retrieval achieved the highest
+measured development Recall@5 on both corpus sizes.
+
+| Metric | Dense baseline 10K | Recursive hybrid 10K | Dense baseline 20K | Recursive hybrid 20K |
+|---|---:|---:|---:|---:|
+| Recall@5 (%) | 72.2297 | 89.4844 | 68.7618 | 85.2442 |
+| Recall@10 (%) | 79.7601 | 93.2605 | 74.2029 | 89.9288 |
+| Recall@20 (%) | 82.2571 | 95.1014 | 79.7213 | 93.2959 |
+| Recall@50 (%) | 87.6362 | 96.6305 | 83.8157 | 95.3463 |
+| Recall@100 (%) | 88.9364 | 97.6791 | 86.7032 | 96.6381 |
+| MRR@5 | 0.6901 | 0.8350 | 0.6488 | 0.8008 |
+| nDCG@5 | 0.6832 | 0.8412 | 0.6392 | 0.8035 |
+
+Compared with the original dense baselines, Recall@5
+improved by approximately 17.25 percentage points on 10K
+and 16.48 percentage points on 20K.
+
+Compared with the best fixed-token hybrid configurations,
+recursive hybrid improved Recall@5 by approximately
+1.70 percentage points on 10K and 0.66 percentage points
+on 20K.
+
+The improvements are measured development-set differences.
+Statistical superiority has not been established.
+
+### Negative findings and trade-offs
+
+Neither alternative chunking strategy improved standalone
+dense Recall@5 relative to fixed-token chunking.
+
+Source-aware BM25 reduced Recall@5 on both corpus sizes.
+Its 20K score of 82.0769% did not exceed the development
+target.
+
+However, source-aware hybrid retrieval reached 84.8001%
+on 20K, demonstrating why standalone BM25 screening was
+not used to eliminate this strategy from hybrid evaluation.
+
+Recursive BM25 improved Recall@5 and Recall@100 on both
+corpora, although some question categories and secondary
+ranking metrics regressed.
+
+These are experimental findings rather than implementation
+failures. The affected configurations completed their
+validation and evaluation procedures successfully.
+
+### Candidate coverage
+
+| Recursive hybrid metric | 10K | 20K |
+|---|---:|---:|
+| Dense/BM25 union candidate recall (%) | 97.8311 | 97.0332 |
+| Fused top-100 candidate recall (%) | 97.6791 | 96.6381 |
+| Recall@5 (%) | 89.4844 | 85.2442 |
+
+The difference between candidate coverage and Recall@5
+indicates remaining ranking headroom. It does not establish
+that a cross-encoder reranker would recover that evidence
+or improve the primary metric.
+
+### Computational reuse
+
+Each alternative strategy processed the larger nested
+corpus once. The smaller corpus was extracted as an
+identical prefix of the corresponding chunk collection.
+
+| Chunking computation | Document-strategy operations |
+|---|---:|
+| Independent construction of all four collections | 60,000 |
+| Actual construction using nested reuse | 40,000 |
+| Avoided operations | 20,000 |
+
+This avoided one third of the otherwise required document
+chunking operations.
+
+Embedding reuse required exact equality of the original
+embedding text under the same model revision and embedding
+configuration. Existing vectors were reconstructed from
+the corresponding FAISS index positions.
+
+| Embedding computation | Operations |
+|---|---:|
+| Independent construction of all four collections | 293,708 |
+| Nested corpus reuse only | 195,361 |
+| Actual new embeddings | 142,569 |
+| Avoided operations relative to independent construction | 151,139 |
+
+Exact-text reuse avoided 52,792 additional embedding
+operations after nested corpus reuse.
+
+Overall, 51.46% of the independent embedding operations
+were avoided. This is an operation-count reduction, not a
+measured wall-clock speedup against four independent runs.
+
+| Shared 20K construction | Recursive | Source-aware |
+|---|---:|---:|
+| Existing baseline vectors reused | 800 | 669 |
+| Previous strategy vectors reused | 0 | 51,309 |
+| Within-strategy duplicate vectors reused | 9 | 5 |
+| New embeddings generated | 92,592 | 49,977 |
+| GPU embedding time (seconds) | 2,082.94 | 921.99 |
+
+Actual combined GPU embedding time was approximately
+50.08 minutes using one Kaggle T4 GPU.
+
+All four alternative dense indexes were independently
+persisted, reloaded, and validated. The smaller indexes
+do not require the larger indexes at retrieval time.
+
+The final alternative dense and hybrid evaluation reused
+existing query embeddings and BM25 rankings, requiring no
+additional embedding computation or index construction.
+
+### Retrieval artifact storage
+
+All values are in MiB.
+
+| Strategy | Corpus | Dense index | Metadata | BM25 index |
+|---|---|---:|---:|---:|
+| Fixed-token | 10K | 132.60 | 29.94 | 50.55 |
+| Recursive | 10K | 137.84 | 29.47 | 47.82 |
+| Source-aware | 10K | 150.28 | 29.41 | 47.63 |
+| Fixed-token | 20K | 263.55 | 59.23 | 96.60 |
+| Recursive | 20K | 273.64 | 58.27 | 91.32 |
+| Source-aware | 20K | 298.71 | 58.15 | 90.95 |
+
+Recursive hybrid requires approximately 215.13 MiB of
+retrieval artifacts on 10K and 423.22 MiB on 20K.
+
+These values exclude model weights, runtime memory,
+manifests, and application overhead.
+
+### BM25 latency
+
+| Strategy | 10K p95 (ms) | 20K p95 (ms) |
+|---|---:|---:|
+| Fixed-token | 4.8599 | 6.3302 |
+| Recursive | 5.0480 | 6.5219 |
+| Source-aware | 5.2233 | 6.4833 |
+
+These are notebook retrieval measurements including
+ranking capture. They are not deployed application latency.
+
+Alternative dense evaluation used batched search with
+cached query embeddings. Hybrid evaluation measured
+cached fusion and metadata attachment separately.
+
+Full online retrieval latency and deployment memory
+feasibility remain to be measured before configuration
+freezing.
+
+### Development selection and stopping decision
+
+Both leading recursive hybrid configurations exceed the
+strict development Recall@5 target of 83%.
+
+Under the predefined corpus selection policy, the 20K
+recursive hybrid configuration is the preferred deployment
+candidate, subject to engineering feasibility.
+
+The 10K recursive hybrid configuration remains the
+smaller-corpus candidate.
+
+No further retrieval quality optimization is currently
+planned. Cross-encoder reranking was not evaluated because
+the development target was exceeded and an additional
+model would introduce computational and deployment costs.
+
+This decision does not imply that reranking cannot improve
+retrieval quality.
+
+### Evaluation limitations
+
+The reported scores are development-set results from
+evidence-preserving, benchmark-conditioned corpus subsets.
+
+Repeated development experiments and fusion-weight
+selection may introduce selection optimism.
+
+The results must not be interpreted as official full-corpus
+EnterpriseRAG-Bench leaderboard scores.
+
+Held-out retrieval evaluation has not yet been performed.
+Final retrieval configurations will be frozen before
+held-out evaluation.
+
+### Reproducible results
+
+The 12 alternative retrieval experiments retain all 25
+aggregate ranking metrics, category-level results, and
+configuration manifests under `evaluation/results/`.
+
+Combined chunking, embedding reuse, storage, and retrieval
+comparison tables are available under
+`evaluation/chunking_experiments/`.
+
+Detailed per-question metrics, ranked chunk lists, and
+candidate coverage records are retained in ignored local
+evaluation artifacts rather than committed to Git.

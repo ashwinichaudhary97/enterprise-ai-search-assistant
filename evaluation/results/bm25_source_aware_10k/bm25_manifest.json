@@ -1,0 +1,109 @@
+{
+  "experiment": "bm25_source_aware_10k",
+  "repository_commit": "1055094d76c504f79224c0cfbe9aa1b31d5607b1",
+  "dataset_revision": "69916e31c68aa5963c00248fd7f0bc12d04fd235",
+  "library": "bm25s",
+  "library_version": "0.3.18",
+  "scipy_version": "1.16.3",
+  "chunking_strategy": "source_aware",
+  "configuration": {
+    "method": "lucene",
+    "k1": 1.5,
+    "b": 0.75,
+    "lowercase": true,
+    "stopwords": null,
+    "stemmer": null,
+    "searchable_text": "title_and_content",
+    "candidate_k": 100,
+    "exclude_zero_scores": true
+  },
+  "corpus_records": 10000,
+  "indexed_chunks": 51297,
+  "unique_document_ids": 9999,
+  "chunk_id_sha256": "f84e4e215bb1fafdbf9d62323dd2e6cc28c88704d84737eb49825e9adac2319b",
+  "ordered_chunk_id_sha256": "77f90c63b9eaa017fceaddeddcb8b8fa320ed8b6d1b31d59418a7ef7318a2eb3",
+  "chunking_manifest": {
+    "experiment": "chunks_source_aware_10k",
+    "repository_commit": "1055094d76c504f79224c0cfbe9aa1b31d5607b1",
+    "dataset_revision": "69916e31c68aa5963c00248fd7f0bc12d04fd235",
+    "strategy": "source_aware",
+    "corpus_records": 10000,
+    "unique_document_ids": 9999,
+    "corpus_record_id_sha256": "fa47157cf1686f1e3e8a369afa807bdc2073167444abdf0f5877a52850e2dfc7",
+    "chunk_id_sha256": "f84e4e215bb1fafdbf9d62323dd2e6cc28c88704d84737eb49825e9adac2319b",
+    "ordered_chunk_id_sha256": "77f90c63b9eaa017fceaddeddcb8b8fa320ed8b6d1b31d59418a7ef7318a2eb3",
+    "configuration": {
+      "chunk_size": 384,
+      "target_overlap": 64,
+      "max_input_tokens": 512,
+      "model_id": "BAAI/bge-base-en-v1.5",
+      "model_revision": "a5beb1e3e68b9ab74eb54cfd186867f64f240e1a",
+      "text_splitters_version": "1.2.0"
+    },
+    "chunking": {
+      "chunks": 51297,
+      "mean_chunks_per_record": 5.1297,
+      "single_chunk_records": 222,
+      "max_chunks_per_record": 29,
+      "mean_input_tokens": 291.1638692321188,
+      "median_input_tokens": 336.0,
+      "p95_input_tokens": 394.0,
+      "max_input_tokens": 481,
+      "total_input_tokens": 14935833,
+      "mean_overlap_chars": 67.53773881880039,
+      "zero_overlap_boundaries": 24051,
+      "fallback_records": 0,
+      "fallback_rate": 0.0,
+      "fallback_reasons": {}
+    },
+    "shared_construction": {
+      "processed_records": 20000,
+      "chunking_seconds": 529.1804364890013,
+      "derived_from_20k": true,
+      "shared_10k_chunks": 51297
+    },
+    "validation_seconds": 0.19485890199939604,
+    "save_seconds": 0.8697300579988223,
+    "artifact": {
+      "filename": "chunks.parquet",
+      "size_mib": 57.406028747558594,
+      "sha256": "ec8ae5bfb918493799f17dfcf3db01cc148690b6360f6583eef3bca531ba12d6"
+    }
+  },
+  "shared_tokenization": {
+    "tokenized_chunks": 101960,
+    "reused_chunk_tokenizations": 51297,
+    "vocabulary_size": 137775,
+    "total_tokens_10k": 8000177,
+    "total_tokens_20k": 15890688,
+    "tokenization_seconds": 9.691836408999734
+  },
+  "indexing": {
+    "build_seconds": 3.840952983000534,
+    "save_seconds": 0.02423948300020129,
+    "load_seconds": 0.06860431700079062,
+    "index_size_mib": 47.631789207458496,
+    "artifacts": {
+      "data.csc.index.npy": {
+        "size_mib": 21.935810089111328,
+        "sha256": "077a0bbb16e51888e75b5e4af19cc89ee8fbeed50af0efb89a0061866813b583"
+      },
+      "indices.csc.index.npy": {
+        "size_mib": 21.935810089111328,
+        "sha256": "98c782a923efe5bc6a8d738145abe05dbc1a6db56fd15bfd598f3c52bad81674"
+      },
+      "indptr.csc.index.npy": {
+        "size_mib": 1.05126953125,
+        "sha256": "4b25b05c91adc806d6b3df8a36f102500f25af59fe78c8dcb6f9b08235027bfa"
+      },
+      "params.index.json": {
+        "size_mib": 0.000213623046875,
+        "sha256": "ff1af534e2392cff7bfcbe3fe823eed6fcc425e3bc9c539373292676e67fc73e"
+      },
+      "vocab.index.json": {
+        "size_mib": 2.708685874938965,
+        "sha256": "944f123d7395677eea67541a9092e06cdf3ee048c30978566c3fdd40862f6cb1"
+      }
+    }
+  }
+}

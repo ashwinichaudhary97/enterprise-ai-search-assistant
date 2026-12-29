@@ -1,0 +1,3 @@
+strategy,corpus,total_chunks,baseline_reused,previous_strategy_reused,within_strategy_reused,total_reused,new_embeddings,reuse_pct,new_input_tokens
+recursive,20k,93401,800,0,9,809,92592,0.8661577499170244,29669055
+source_aware,20k,101960,669,51309,5,51983,49977,50.983719105531584,13475431

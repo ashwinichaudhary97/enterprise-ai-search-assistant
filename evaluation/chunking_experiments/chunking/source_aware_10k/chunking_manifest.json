@@ -1,0 +1,48 @@
+{
+  "experiment": "chunks_source_aware_10k",
+  "repository_commit": "1055094d76c504f79224c0cfbe9aa1b31d5607b1",
+  "dataset_revision": "69916e31c68aa5963c00248fd7f0bc12d04fd235",
+  "strategy": "source_aware",
+  "corpus_records": 10000,
+  "unique_document_ids": 9999,
+  "corpus_record_id_sha256": "fa47157cf1686f1e3e8a369afa807bdc2073167444abdf0f5877a52850e2dfc7",
+  "chunk_id_sha256": "f84e4e215bb1fafdbf9d62323dd2e6cc28c88704d84737eb49825e9adac2319b",
+  "ordered_chunk_id_sha256": "77f90c63b9eaa017fceaddeddcb8b8fa320ed8b6d1b31d59418a7ef7318a2eb3",
+  "configuration": {
+    "chunk_size": 384,
+    "target_overlap": 64,
+    "max_input_tokens": 512,
+    "model_id": "BAAI/bge-base-en-v1.5",
+    "model_revision": "a5beb1e3e68b9ab74eb54cfd186867f64f240e1a",
+    "text_splitters_version": "1.2.0"
+  },
+  "chunking": {
+    "chunks": 51297,
+    "mean_chunks_per_record": 5.1297,
+    "single_chunk_records": 222,
+    "max_chunks_per_record": 29,
+    "mean_input_tokens": 291.1638692321188,
+    "median_input_tokens": 336.0,
+    "p95_input_tokens": 394.0,
+    "max_input_tokens": 481,
+    "total_input_tokens": 14935833,
+    "mean_overlap_chars": 67.53773881880039,
+    "zero_overlap_boundaries": 24051,
+    "fallback_records": 0,
+    "fallback_rate": 0.0,
+    "fallback_reasons": {}
+  },
+  "shared_construction": {
+    "processed_records": 20000,
+    "chunking_seconds": 529.1804364890013,
+    "derived_from_20k": true,
+    "shared_10k_chunks": 51297
+  },
+  "validation_seconds": 0.19485890199939604,
+  "save_seconds": 0.8697300579988223,
+  "artifact": {
+    "filename": "chunks.parquet",
+    "size_mib": 57.406028747558594,
+    "sha256": "ec8ae5bfb918493799f17dfcf3db01cc148690b6360f6583eef3bca531ba12d6"
+  }
+}

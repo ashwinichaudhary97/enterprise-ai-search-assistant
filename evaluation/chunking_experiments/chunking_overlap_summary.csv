@@ -1,0 +1,5 @@
+strategy,corpus,mean_overlap_chars,zero_overlap_boundaries,fallback_records,fallback_pct
+recursive,10k,95.69900134952766,14351,0,0.0
+recursive,20k,96.67856023759894,27818,0,0.0
+source_aware,10k,67.53773881880039,24051,0,0.0
+source_aware,20k,68.24010492923377,47343,0,0.0

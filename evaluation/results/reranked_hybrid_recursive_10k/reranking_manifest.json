@@ -1,0 +1,121 @@
+{
+  "experiment": "reranked_hybrid_recursive_10k",
+  "parent_experiment": "hybrid_recursive_10k",
+  "repository_commit": "7debab3adb07747c495303e706bfad1a68b6d70d",
+  "dataset_revision": "69916e31c68aa5963c00248fd7f0bc12d04fd235",
+  "question_split": "development",
+  "corpus_records": 10000,
+  "indexed_chunks": 47050,
+  "configuration": {
+    "chunking_strategy": "recursive",
+    "dense_candidate_k": 100,
+    "bm25_candidate_k": 100,
+    "fusion_candidate_k": 100,
+    "reranking_candidate_k": 100,
+    "rrf_smoothing": 60,
+    "dense_weight": 1.0,
+    "bm25_weight": 4.0,
+    "reranker_model_id": "cross-encoder/ms-marco-MiniLM-L6-v2",
+    "reranker_revision": "233902d25c440f23af6f7d6e94d2946bac0bee0a",
+    "reranker_max_length": 512,
+    "reranker_batch_size": 64,
+    "tie_breaker": "original_retrieval_rank"
+  },
+  "scoring_manifest": {
+    "experiment": "shared_cross_encoder_scoring_recursive",
+    "repository_commit": "7debab3adb07747c495303e706bfad1a68b6d70d",
+    "dataset_revision": "69916e31c68aa5963c00248fd7f0bc12d04fd235",
+    "question_split": "development",
+    "evaluated_questions": 329,
+    "corpus_sizes": [
+      10000,
+      20000
+    ],
+    "configuration": {
+      "model_id": "cross-encoder/ms-marco-MiniLM-L6-v2",
+      "model_revision": "233902d25c440f23af6f7d6e94d2946bac0bee0a",
+      "max_input_tokens": 512,
+      "batch_size": 64,
+      "scoring_block_size": 4096,
+      "candidate_k": 100,
+      "passage_format": "original_title_and_content",
+      "score_dtype": "float32",
+      "device": "cuda",
+      "gpu": "Tesla T4",
+      "source_experiments": [
+        "hybrid_recursive_10k",
+        "hybrid_recursive_20k"
+      ]
+    },
+    "planning": {
+      "model_id": "cross-encoder/ms-marco-MiniLM-L6-v2",
+      "revision": "233902d25c440f23af6f7d6e94d2946bac0bee0a",
+      "parameter_count": 22713601,
+      "parameter_tensor_mib": 86.64551162719727,
+      "max_input_tokens": 512,
+      "batch_size": 64,
+      "model_load_seconds": 5.938735064000866,
+      "evaluated_questions": 329,
+      "independent_pair_count": 65800,
+      "unique_pair_count": 47036,
+      "avoided_pair_count": 18764,
+      "reuse_pct": 28.51671732522796,
+      "mean_input_tokens": 386.2479590101199,
+      "p95_input_tokens": 448.0,
+      "max_input_tokens_observed": 2169,
+      "truncated_pair_count": 48,
+      "potential_truncation_pct": 0.10204949400459223,
+      "benchmark_pairs": 512,
+      "benchmark_seconds": 2.6701399440007663,
+      "pairs_per_second": 191.75024932695177,
+      "estimated_scoring_seconds": 245.2982468867579,
+      "peak_gpu_allocated_gib": 1.0819172859191895,
+      "heldout_evaluation_performed": false
+    },
+    "scoring": {
+      "independent_pair_count": 65800,
+      "actual_scored_pairs": 47036,
+      "avoided_pair_count": 18764,
+      "avoided_computation_pct": 28.51671732522796,
+      "scoring_seconds": 221.90378838000106,
+      "pairs_per_second": 211.96573678793078,
+      "peak_gpu_allocated_gib": 1.0826525688171387,
+      "peak_gpu_reserved_gib": 1.685546875,
+      "minimum_score": -11.497180938720703,
+      "maximum_score": 7.940271377563477,
+      "mean_score": -5.576012134552002
+    },
+    "artifacts": {
+      "candidate_scores_10k.parquet": {
+        "size_mib": 0.895538330078125,
+        "sha256": "e1fdebed16593106c5b51d6e03e84935de5b8a46beb2795647bbe295a89e1af8"
+      },
+      "candidate_scores_20k.parquet": {
+        "size_mib": 1.0162878036499023,
+        "sha256": "5be1eca680c580b28cdd1c89570381603e3cebea7890650f0e1c760c4cc45bad"
+      },
+      "pair_mapping.parquet": {
+        "size_mib": 1.3870611190795898,
+        "sha256": "e7638a55daed2dbd9671b8d8cc4488eb6ec9d59e2d56310d572b694d600c2255"
+      },
+      "unique_pair_scores.parquet": {
+        "size_mib": 0.5355234146118164,
+        "sha256": "04932a4a5aad2f58e68491153aa3903fd92ae221db95bc91f19bc40a941a0dcf"
+      },
+      "unique_pairs.parquet": {
+        "size_mib": 37.0614709854126,
+        "sha256": "ba48d3a2ad7e6b019d3873e3d7b2a146427581e61efe479529c7f36b3579d275"
+      }
+    },
+    "additional_document_embeddings": 0,
+    "additional_index_construction": false,
+    "heldout_evaluation_performed": false
+  },
+  "candidate_set_preserved": true,
+  "per_query_recall_at_100_preserved": true,
+  "additional_document_embeddings": 0,
+  "additional_query_embeddings": 0,
+  "additional_index_construction": false,
+  "additional_neural_inference": false,
+  "heldout_evaluation_performed": false
+}

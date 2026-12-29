@@ -42,3 +42,72 @@ evidence and introduce ambiguous indexing behavior.
 
 The original benchmark relevance annotation cannot distinguish between
 the two preserved variants of the shared document ID.
+
+## F002 - Cross-encoder reranking degraded top-five retrieval
+
+**Phase:** Retrieval optimization and finalization.
+
+**Status:** Resolved by rejecting the tested reranking
+configuration.
+
+### Attempted optimization
+
+A pinned MS MARCO MiniLM-L6-v2 cross-encoder was evaluated
+to improve top-five ranking within the existing recursive
+weighted hybrid candidate sets.
+
+The investigation covered reranking depths of 10, 20,
+50 and 100 chunks on both nested corpora.
+
+### Observed failure
+
+Every tested nonzero depth reduced development Recall@5.
+
+| Corpus | Hybrid | Depth 10 | Depth 20 | Depth 50 | Depth 100 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 10K | 89.4844% | 87.6172% | 86.4209% | 85.3503% | 83.8837% |
+| 20K | 85.2442% | 84.1171% | 83.5857% | 82.0743% | 81.4943% |
+
+Full-depth reranking produced regressions of 5.6007
+and 3.7499 percentage points respectively.
+
+### Investigation and cause
+
+The implementation passed its focused tests and relevance
+scores were finite and correctly mapped to the original
+candidates.
+
+Candidate preservation and per-query Recall@100
+preservation checks passed. Partial reranking also
+preserved the original tail ordering.
+
+The confirmed failure mechanism is weaker top-five
+ordering of the existing candidates. The underlying
+model-level cause was not established.
+
+Shallower reranking reduced the regression but did not
+outperform the original hybrid ordering.
+
+### Resolution
+
+Disable the tested cross-encoder in the retained retrieval
+configurations for both corpora.
+
+Preserve the reusable implementation, tests and complete
+experimental evidence. Avoid additional model inference
+or depth tuning without a new, specific justification.
+
+### Verified outcome
+
+The retained recursive weighted hybrid configurations
+achieved development Recall@5 of 89.4844% on 10K and
+85.2442% on 20K.
+
+Both exceed the strict 83% minimum.
+
+The decision removes the additional reranker inference
+and model-loading requirements from the retained pipeline.
+
+Held-out evaluation remains pending.
+
+**Evidence:** [Consolidated reranking decision](../evaluation/results/reranking_comparison/decision_summary.json).

@@ -1,0 +1,34 @@
+{
+  "experiment": "controlled_reranking_depth_comparison",
+  "repository_commit": "7debab3adb07747c495303e706bfad1a68b6d70d",
+  "dataset_revision": "69916e31c68aa5963c00248fd7f0bc12d04fd235",
+  "question_split": "development",
+  "evaluated_questions": 329,
+  "evaluated_depths": [
+    0,
+    10,
+    20,
+    50,
+    100
+  ],
+  "newly_evaluated_depths": [
+    10,
+    20,
+    50
+  ],
+  "new_experiments": 6,
+  "total_development_configurations": 34,
+  "candidate_k": 100,
+  "selection_metric": "recall@5",
+  "tie_breaker": "smaller_reranking_depth",
+  "reused_existing_scores": true,
+  "additional_neural_inference": 0,
+  "additional_document_embeddings": 0,
+  "additional_query_embeddings": 0,
+  "additional_index_construction": false,
+  "candidate_sets_preserved": true,
+  "tail_order_preserved": true,
+  "heldout_evaluation_performed": false,
+  "final_configuration_frozen": false,
+  "deployment_feasibility_pending": true
+}

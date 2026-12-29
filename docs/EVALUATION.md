@@ -914,3 +914,181 @@ comparison tables are available under
 Detailed per-question metrics, ranked chunk lists, and
 candidate coverage records are retained in ignored local
 evaluation artifacts rather than committed to Git.
+
+## Cross-encoder reranking and candidate-depth investigation
+
+### Motivation and experimental protocol
+
+The recursive weighted hybrid configurations exceeded the
+strict development Recall@5 minimum of 83% on both corpora.
+However, this threshold is a minimum acceptable quality
+criterion, not an optimization ceiling.
+
+The remaining difference between Recall@5 and Recall@100
+motivated a controlled cross-encoder experiment. This
+investigation supersedes any earlier preliminary decision
+to stop before evaluating reranking.
+
+The experiment used the same 329 eligible development
+questions, recursive chunks, dense and lexical candidate
+depths, and weighted reciprocal rank fusion configurations.
+
+| Parameter | Setting |
+| --- | --- |
+| Reranker | cross-encoder/ms-marco-MiniLM-L6-v2 |
+| Model revision | `233902d25c440f23af6f7d6e94d2946bac0bee0a` |
+| Maximum input length | 512 tokens |
+| Scoring batch size | 64 |
+| Dense candidate depth | 100 chunks |
+| BM25 candidate depth | 100 chunks |
+| Fused candidate depth | 100 chunks |
+| RRF smoothing | 60 |
+| 10K BM25:dense weights | 4:1 |
+| 20K BM25:dense weights | 9:1 |
+| Tested reranking depths | 10, 20, 50, 100 chunks |
+| Control | Original hybrid ordering |
+| Primary metric | Document-level Recall@5 |
+
+The cross-encoder scored query-passage pairs containing the
+original document title and chunk content. Equal reranker
+scores were resolved using the original retrieval rank.
+
+Partial reranking reordered only the selected prefix and
+preserved the original ordering of the remaining candidates.
+The full 100-chunk candidate set was retained for evaluation.
+
+Document-level metrics deduplicated benchmark document IDs
+after chunk ranking. Reranking depth therefore refers to
+chunks, not unique documents.
+
+### Development results
+
+| Reranking depth | 10K Recall@5 | 10K change (pp) | 20K Recall@5 | 20K change (pp) |
+| ---: | ---: | ---: | ---: | ---: |
+| 0 | 89.4844% | +0.0000 | 85.2442% | +0.0000 |
+| 10 | 87.6172% | -1.8671 | 84.1171% | -1.1272 |
+| 20 | 86.4209% | -3.0635 | 83.5857% | -1.6586 |
+| 50 | 85.3503% | -4.1341 | 82.0743% | -3.1699 |
+| 100 | 83.8837% | -5.6007 | 81.4943% | -3.7499 |
+
+Every tested nonzero reranking depth reduced Recall@5 on
+both corpora. Shallower reranking mitigated the regression
+but did not eliminate it.
+
+The best measured depth was zero for both corpora.
+
+Full-depth reranking reduced Recall@5 by 5.6007 percentage
+points on 10K and 3.7499 percentage points on 20K.
+
+At depth 10, the corresponding regressions were smaller:
+1.8671 and 1.1272 percentage points.
+
+Candidate sets and per-query Recall@100 were preserved
+throughout the experiments. Recall@100 remained 97.6791%
+for 10K and 96.6381% for 20K.
+
+The observed regression therefore concerns ranking quality
+rather than removal of available candidate evidence.
+
+### Paired and category-level analysis
+
+Full-depth reranking improved Recall@5 for 15 questions
+and degraded it for 44 questions on 10K. The remaining
+270 questions were unchanged.
+
+On 20K, 19 questions improved, 43 declined, and 267
+were unchanged.
+
+The reranker improved selected categories at particular
+depths, including conflicting-information and constrained
+questions on 10K. These improvements did not translate
+into higher aggregate Recall@5.
+
+Semantic retrieval declined at every tested nonzero depth
+on both corpora. This category contains 88 of the 329
+eligible development questions.
+
+The precise model-level cause remains unconfirmed.
+Training-domain mismatch and differences between
+chunk-level relevance scoring and document-level
+evaluation are possible explanations, not established
+root causes.
+
+Category-dependent reranking was not introduced because
+benchmark category labels are not automatically available
+for real user queries.
+
+### Computational efficiency
+
+The two full-depth evaluations required 65,800 independent
+query-passage scoring operations without reuse.
+
+Exact query-passage deduplication reduced this to 47,036
+unique scoring operations, avoiding 18,764 computations
+(28.52%).
+
+Measured GPU scoring time was 221.90 seconds, with a
+throughput of approximately 211.97 pairs per second.
+
+The observed process peak GPU allocation was 1.083 GiB.
+This includes other allocations in the experiment process
+and is not an isolated reranker memory measurement.
+
+Only 48 unique input pairs exceeded the 512-token input
+limit, approximately 0.102% of the scored pairs. The
+effect of truncation on retrieval quality was not isolated.
+
+The six additional partial-depth configurations reused
+existing scores and required no additional neural inference,
+document embeddings, query embeddings or index construction.
+
+Offline scoring throughput is not equivalent to interactive
+retrieval latency. Online reranker latency was not measured
+because the tested configuration was rejected on quality
+grounds.
+
+### Selection decision and limitations
+
+The tested cross-encoder is excluded from the retained
+retrieval pipeline for both corpora.
+
+The reusable implementation and its tests remain in the
+repository to preserve reproducibility and experimental
+history.
+
+The retained development configurations are:
+
+- 10K: recursive weighted hybrid, Recall@5 of 89.4844%.
+- 20K: recursive weighted hybrid, Recall@5 of 85.2442%.
+
+The 20K configuration remains the preferred deployment
+candidate, subject to resource feasibility.
+
+A total of 34 retrieval configurations have now been
+evaluated on the development split, including eight
+nonzero-depth reranking configurations.
+
+The additional depth comparison expands the development
+selection search and may increase selection optimism.
+These results do not establish held-out generalization
+or global optimality.
+
+No further reranking-depth tuning is planned. This
+decision concerns the tested model and ranking strategy,
+not cross-encoder reranking in general.
+
+Final deployment configuration freezing and held-out
+evaluation remain pending.
+
+### Reproducible evidence
+
+- [Reranking decision](../evaluation/results/reranking_comparison/decision_summary.json)
+- [Complete depth comparison](../evaluation/results/reranking_comparison/depth_comparison/depth_quality_comparison.csv)
+- [Category comparison](../evaluation/results/reranking_comparison/depth_comparison/depth_category_comparison.csv)
+- [Shared scoring manifest](../evaluation/results/reranking_comparison/scoring_manifest.json)
+- [Failure log](FAILURE_LOG.md)
+
+Aggregate metrics, category metrics and experiment
+manifests are retained for all eight configurations.
+Detailed per-query results and chunk rankings remain
+in the ignored local artifacts directory.

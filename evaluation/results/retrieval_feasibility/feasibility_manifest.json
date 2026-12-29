@@ -1,0 +1,40 @@
+{
+  "experiment": "online_retrieval_and_cpu_feasibility",
+  "repository_commit": "f89b38b4a452589a14abe446c110662c9560d25f",
+  "dataset_revision": "69916e31c68aa5963c00248fd7f0bc12d04fd235",
+  "question_split": "development",
+  "eligible_questions": 329,
+  "corpus_sizes": [
+    10000,
+    20000
+  ],
+  "cpu_threads": 2,
+  "gpu_assisted_evaluation_completed": true,
+  "cpu_only_evaluation_completed": true,
+  "cpu_gpu_per_query_recall_at_5_preserved": true,
+  "primary_metric": "recall@5",
+  "minimum_recall_at_5": 0.83,
+  "minimum_threshold_is_strict": true,
+  "both_corpora_exceed_minimum": true,
+  "memory_measurement": {
+    "original_high_water_preserved": true,
+    "high_water_present_at_process_start": true,
+    "high_water_used_as_deployment_peak": false,
+    "reliable_peak_rss_established": false,
+    "likely_explanation": "Inherited or environment-specific process high-water accounting.",
+    "exact_cause_confirmed": false,
+    "audit_disabled_optional_tf_flax_backends": true,
+    "audit_excluded_evaluation_module": true,
+    "individual_memory_effects_isolated": false,
+    "warm_rss_is_peak_rss": false
+  },
+  "preferred_corpus": "20k",
+  "hosting_platform_validated": false,
+  "final_configuration_frozen": false,
+  "heldout_evaluation_performed": false,
+  "additional_document_embeddings": 0,
+  "additional_index_construction": false,
+  "reranker_inference": 0,
+  "verified_aggregate_metrics": 100,
+  "verified_query_result_rows": 1316
+}

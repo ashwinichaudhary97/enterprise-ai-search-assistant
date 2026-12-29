@@ -1092,3 +1092,126 @@ Aggregate metrics, category metrics and experiment
 manifests are retained for all eight configurations.
 Detailed per-query results and chunk rankings remain
 in the ignored local artifacts directory.
+
+## Online retrieval and CPU deployment feasibility
+
+### Objective
+
+The retained recursive weighted hybrid configurations
+were evaluated using online query embedding and retrieval
+to measure interactive latency and validate CPU execution.
+
+These measurements reuse the existing document embeddings,
+dense indexes and BM25 indexes. They do not represent
+additional retrieval configuration tuning.
+
+### Benchmark protocol
+
+Both corpora were evaluated using the same 329 eligible
+development questions and the retained retrieval settings.
+
+The GPU-assisted benchmark used GPU query embedding and
+CPU-based FAISS and BM25 retrieval.
+
+The CPU-only benchmark used fresh sequential subprocesses
+with CUDA access disabled, two PyTorch computation threads,
+two FAISS threads and three warm-up queries per corpus.
+
+Query embeddings were generated online without caching.
+
+Latency includes query embedding, dense retrieval, lexical
+retrieval, rank fusion and metadata attachment. It excludes
+model loading, generation, network communication and UI
+processing.
+
+### Quality and latency results
+
+| Metric | 10K | 20K |
+| --- | ---: | ---: |
+| GPU-assisted Recall@5 | 89.4844% | 85.2442% |
+| CPU Recall@5 | 89.4844% | 85.2442% |
+| CPU Recall@100 | 97.6791% | 96.6381% |
+| GPU-assisted p50 latency | 44.72 ms | 59.38 ms |
+| GPU-assisted p95 latency | 51.77 ms | 67.42 ms |
+| CPU mean latency | 113.79 ms | 129.58 ms |
+| CPU p50 latency | 111.55 ms | 126.87 ms |
+| CPU p95 latency | 138.17 ms | 156.98 ms |
+| CPU-GPU Recall@5 change | 0.0000 pp | 0.0000 pp |
+| Queries with changed Recall@5 | 0 | 0 |
+
+CPU execution preserved per-query Recall@5 on both corpora.
+This does not establish exact equality of all floating-point
+scores or complete chunk rankings.
+
+Both configurations exceed the strict development
+Recall@5 minimum of 83%.
+
+### Resource measurements
+
+| Metric | 10K | 20K |
+| --- | ---: | ---: |
+| Indexed chunks | 47,050 | 93,401 |
+| Retrieval artifacts | 215.13 MiB | 423.22 MiB |
+| Cached model load time | 2.36 s | 2.38 s |
+| Original warm RSS | 2631.55 MiB | 2953.30 MiB |
+| Focused audit warm RSS | 2169.34 MiB | 2486.52 MiB |
+| Reliable peak RSS | Not established | Not established |
+
+Artifact sizes include the dense index, chunk metadata and
+native BM25 index files, but exclude embedding model weights.
+
+Resident memory includes the Python process and its loaded
+libraries. Warm RSS is not equivalent to peak RSS or the
+complete deployed application's memory requirement.
+
+### Memory measurement limitation
+
+The original CPU benchmarks reported an identical OS
+high-water RSS value of approximately 7,995.85 MiB for
+both corpora.
+
+A focused audit established that this value was already
+present at subprocess startup, when actual resident memory
+was approximately 23 MiB.
+
+This suggests inherited or environment-specific high-water
+accounting. The exact underlying cause was not confirmed.
+
+The original measurements are preserved for transparency,
+but the high-water value is not used as a reliable
+retrieval-specific peak memory estimate.
+
+The focused audit disabled optional TensorFlow and Flax
+backends and excluded the evaluation module. Its lower
+warm RSS values therefore reflect a different import
+environment. Individual contributions were not isolated.
+
+The audit did not repeat the full evaluation or regenerate
+document embeddings or indexes.
+
+### Deployment feasibility and selection status
+
+The 20K configuration remains the preferred candidate.
+It exceeds the minimum development quality criterion and
+provides twice the corpus record coverage of 10K.
+
+CPU retrieval latency remains below 160 ms at p95 for
+both measured configurations in the Kaggle environment.
+
+These results establish CPU execution feasibility in the
+measured environment, not compatibility with a specific
+hosting tier.
+
+The complete application will additionally require
+generation, UI processing and runtime resource headroom.
+
+Final corpus selection and configuration freezing remain
+pending. No held-out questions were evaluated during
+these investigations.
+
+### Reproducible evidence
+
+- [Online CPU comparison](../evaluation/results/retrieval_feasibility/online_cpu_comparison.csv)
+- [CPU feasibility summary](../evaluation/results/retrieval_feasibility/cpu_feasibility_summary.csv)
+- [Memory audit](../evaluation/results/retrieval_feasibility/memory_audit.json)
+- [Feasibility manifest](../evaluation/results/retrieval_feasibility/feasibility_manifest.json)

@@ -1,0 +1,86 @@
+{
+  "experiment": "cpu_memory_audit",
+  "repository_commit": "f89b38b4a452589a14abe446c110662c9560d25f",
+  "warmup_queries": 3,
+  "full_evaluation_repeated": false,
+  "reports": [
+    {
+      "corpus": "10k",
+      "device": "cpu",
+      "threads": 2,
+      "stages": {
+        "process_start": {
+          "rss_mib": 23.57,
+          "os_high_water_mib": 7995.852
+        },
+        "after_imports": {
+          "rss_mib": 1441.648,
+          "os_high_water_mib": 7995.852
+        },
+        "after_model": {
+          "rss_mib": 1464.176,
+          "os_high_water_mib": 7995.852
+        },
+        "after_dense": {
+          "rss_mib": 1765.523,
+          "os_high_water_mib": 7995.852
+        },
+        "after_bm25": {
+          "rss_mib": 1830.598,
+          "os_high_water_mib": 7995.852
+        },
+        "after_lookup": {
+          "rss_mib": 1834.121,
+          "os_high_water_mib": 7995.852
+        },
+        "after_warmup": {
+          "rss_mib": 2169.344,
+          "os_high_water_mib": 7995.852
+        }
+      },
+      "rss_after_warmup_mib": 2169.344,
+      "rss_change_since_start_mib": 2145.774,
+      "os_high_water_mib": 7995.852,
+      "high_water_above_current_rss_mib": 5826.508
+    },
+    {
+      "corpus": "20k",
+      "device": "cpu",
+      "threads": 2,
+      "stages": {
+        "process_start": {
+          "rss_mib": 23.453,
+          "os_high_water_mib": 7995.852
+        },
+        "after_imports": {
+          "rss_mib": 1441.055,
+          "os_high_water_mib": 7995.852
+        },
+        "after_model": {
+          "rss_mib": 1465.047,
+          "os_high_water_mib": 7995.852
+        },
+        "after_dense": {
+          "rss_mib": 2032.727,
+          "os_high_water_mib": 7995.852
+        },
+        "after_bm25": {
+          "rss_mib": 2148.578,
+          "os_high_water_mib": 7995.852
+        },
+        "after_lookup": {
+          "rss_mib": 2150.879,
+          "os_high_water_mib": 7995.852
+        },
+        "after_warmup": {
+          "rss_mib": 2486.516,
+          "os_high_water_mib": 7995.852
+        }
+      },
+      "rss_after_warmup_mib": 2486.516,
+      "rss_change_since_start_mib": 2463.063,
+      "os_high_water_mib": 7995.852,
+      "high_water_above_current_rss_mib": 5509.336
+    }
+  ]
+}

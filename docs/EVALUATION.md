@@ -274,3 +274,110 @@ benchmark scores or held-out answer accuracy.
 - [Aggregate metrics](../evaluation/results/baseline_dense_fixed_10k/aggregate_metrics.json)
 - [Category metrics](../evaluation/results/baseline_dense_fixed_10k/category_metrics.csv)
 - [Construction manifest](../evaluation/results/baseline_dense_fixed_10k/baseline_manifest.json)
+
+## Dense baseline corpus scaling: 10K versus 20K
+
+Both nested corpora were evaluated using the same 329 eligible
+development questions, pinned embedding model, fixed-token
+chunking configuration, exact FAISS search and candidate depth
+of 100 chunks.
+
+**Recall@5 is the primary retrieval optimization metric.**
+Other retrieval metrics are diagnostic measures used to
+investigate candidate coverage and ranking quality.
+
+### Retrieval quality
+
+| Metric | 10K | 20K | Change (pp) |
+|---|---:|---:|---:|
+| **Recall@5** | 72.23% | 68.76% | -3.47 |
+| recall@10 | 79.76% | 74.20% | -5.56 |
+| recall@20 | 82.26% | 79.72% | -2.54 |
+| recall@50 | 87.64% | 83.82% | -3.82 |
+| recall@100 | 88.94% | 86.70% | -2.23 |
+| precision@5 | 20.61% | 19.27% | -1.34 |
+| hit_rate@5 | 76.60% | 73.56% | -3.04 |
+| mrr@5 | 69.01% | 64.88% | -4.13 |
+| ndcg@5 | 68.32% | 63.92% | -4.40 |
+
+### Category-level Recall@5
+
+| Category | Questions | 10K | 20K | Change (pp) |
+|---|---:|---:|---:|---:|
+| basic | 122 | 81.15% | 79.51% | -1.64 |
+| completeness | 14 | 45.79% | 39.29% | -6.50 |
+| conflicting_info | 14 | 85.71% | 85.71% | +0.00 |
+| constrained | 21 | 97.62% | 97.62% | +0.00 |
+| intra_document_reasoning | 28 | 92.86% | 89.29% | -3.57 |
+| miscellaneous | 14 | 100.00% | 100.00% | +0.00 |
+| project_related | 28 | 70.45% | 65.09% | -5.36 |
+| semantic | 88 | 45.45% | 38.64% | -6.82 |
+
+### Candidate coverage diagnostics
+
+| Diagnostic | 10K | 20K |
+|---|---:|---:|
+| Recall@100 minus Recall@5 | 16.71 pp | 17.94 pp |
+| Questions with evidence beyond top five | 73 | 77 |
+| Questions missing some candidate evidence | 45 | 54 |
+| Questions with no candidate evidence | 31 | 37 |
+
+### Resource scaling
+
+| Metric | 10K | 20K |
+|---|---:|---:|
+| Document records | 10,000 | 20,000 |
+| Indexed chunks | 45,262 | 89,957 |
+| Mean retrieval latency (ms) | 30.28 | 43.14 |
+| P50 retrieval latency (ms) | 29.79 | 42.60 |
+| P95 retrieval latency (ms) | 34.50 | 47.01 |
+| Mean unique retrieved documents | 65.89 | 69.14 |
+| FAISS index (MiB) | 132.60 | 263.55 |
+| Chunk metadata (MiB) | 29.94 | 59.23 |
+| Total artifact size (MiB) | 162.55 | 322.78 |
+
+The 20K index reused 45,262 existing float32 vectors and
+generated 44,695 additional vectors. Approximately 50.32%
+of the combined embedding workload was reused.
+
+Incremental construction required 1,156.13 seconds,
+including 1,058.12 seconds of additional embedding computation.
+This is not an independently measured full 20K rebuild time.
+
+### Interpretation
+
+- Recall@5 declined by 3.47 percentage points on the larger corpus.
+- Across paired questions, 309 were unchanged, 20 declined,
+  and none improved.
+- Both corpora contain the same annotated evidence IDs.
+  Additional records introduce competing retrieval candidates.
+  This is consistent with the observed decline, although
+  incomplete relevance annotations limit causal interpretation.
+- Semantic and completeness questions remain the weakest categories.
+- Candidate coverage indicates potential for complementary lexical
+  retrieval and reranking, but does not guarantee improvement.
+- The observed scaling decline is not an implementation failure.
+
+### Configuration-selection policy
+
+The development quality objective is Recall@5 greater than 83%.
+Prefer the 20K corpus if it exceeds this threshold and deployment
+is feasible. Otherwise, prefer a qualifying 10K configuration.
+If neither qualifies after justified optimization, report the
+best measured configuration and the unmet target honestly.
+
+Share computation across nested corpora wherever possible.
+Freeze the selected configuration before held-out evaluation.
+Held-out results must not determine configuration selection.
+
+### Reproducibility and limitations
+
+These are benchmark-conditioned nested subsets, not independent
+random samples or official full-corpus benchmark results.
+Latency was measured in the Kaggle retrieval environment, not
+as deployed application or end-to-end generation latency.
+
+Measured artifacts:
+
+- [10K baseline results](../evaluation/results/baseline_dense_fixed_10k/)
+- [20K baseline results](../evaluation/results/baseline_dense_fixed_20k/)

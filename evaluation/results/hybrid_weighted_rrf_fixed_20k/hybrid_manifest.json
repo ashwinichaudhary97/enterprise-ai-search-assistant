@@ -1,0 +1,27 @@
+{
+  "experiment": "hybrid_weighted_rrf_fixed_20k",
+  "parent_experiment": "hybrid_rrf_fixed_20k",
+  "repository_commit": "f65afaf7f1638e1693c311689936bde3c7164433",
+  "dataset_revision": "69916e31c68aa5963c00248fd7f0bc12d04fd235",
+  "corpus_records": 20000,
+  "indexed_chunks": 89957,
+  "ordered_chunk_id_sha256": "272fd3804add69d1f24622dc04ce43dddb75d5441d65243d9453589dc259e491",
+  "configuration": {
+    "rrf_smoothing": 60,
+    "dense_weight": 1.0,
+    "bm25_weight": 2.0,
+    "dense_candidate_k": 100,
+    "bm25_candidate_k": 100,
+    "fused_candidate_k": 100,
+    "fusion_identity": "chunk_id",
+    "evaluation_identity": "doc_id"
+  },
+  "selection_rationale": "Single lexical-weighted comparison after equal-weight fusion underperformed BM25.",
+  "mean_union_candidate_recall": 0.9680947556327496,
+  "mean_fused_candidate_recall": 0.9614078255415642,
+  "reused_dense_rankings": true,
+  "reused_bm25_rankings": true,
+  "additional_query_embeddings": 0,
+  "additional_document_embeddings": 0,
+  "additional_index_construction": false
+}

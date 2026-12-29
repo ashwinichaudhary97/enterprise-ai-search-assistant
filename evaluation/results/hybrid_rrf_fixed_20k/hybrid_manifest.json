@@ -1,0 +1,38 @@
+{
+  "experiment": "hybrid_rrf_fixed_20k",
+  "repository_commit": "f65afaf7f1638e1693c311689936bde3c7164433",
+  "dataset_revision": "69916e31c68aa5963c00248fd7f0bc12d04fd235",
+  "corpus_records": 20000,
+  "indexed_chunks": 89957,
+  "ordered_chunk_id_sha256": "272fd3804add69d1f24622dc04ce43dddb75d5441d65243d9453589dc259e491",
+  "configuration": {
+    "rrf_smoothing": 60,
+    "dense_weight": 1.0,
+    "bm25_weight": 1.0,
+    "dense_candidate_k": 100,
+    "bm25_candidate_k": 100,
+    "fused_candidate_k": 100,
+    "fusion_identity": "chunk_id",
+    "evaluation_identity": "doc_id"
+  },
+  "shared_query_embedding_seconds": 1.3548510089995034,
+  "dense_ranking_capture": {
+    "query_count": 329,
+    "ranked_chunks": 32900,
+    "batched_search_seconds": 0.5095289689998026,
+    "recall5_delta_pp": 0.0,
+    "recall100_delta_pp": 0.0,
+    "queries_with_changed_recall5": 0
+  },
+  "complementarity": {
+    "mean_dense_candidate_recall": 0.8670321320017369,
+    "mean_bm25_candidate_recall": 0.961103874173783,
+    "mean_union_candidate_recall": 0.9680947556327496,
+    "queries_with_dense_only_evidence": 3,
+    "queries_with_bm25_only_evidence": 45,
+    "mean_candidate_union_chunks": 181.4468085106383,
+    "mean_fused_candidate_recall": 0.9522132966661842
+  },
+  "additional_document_embeddings": 0,
+  "additional_index_construction": false
+}

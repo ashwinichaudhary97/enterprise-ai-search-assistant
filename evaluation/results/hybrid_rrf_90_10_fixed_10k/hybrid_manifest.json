@@ -1,0 +1,27 @@
+{
+  "experiment": "hybrid_rrf_90_10_fixed_10k",
+  "parent_experiment": "hybrid_rrf_75_25_fixed_10k",
+  "repository_commit": "f65afaf7f1638e1693c311689936bde3c7164433",
+  "dataset_revision": "69916e31c68aa5963c00248fd7f0bc12d04fd235",
+  "corpus_records": 10000,
+  "indexed_chunks": 45262,
+  "ordered_chunk_id_sha256": "21a632d8d68316692904da9d3a9fb41d9135f3ce13e2dc782d49804c912356f4",
+  "configuration": {
+    "rrf_smoothing": 60,
+    "dense_weight": 1.0,
+    "bm25_weight": 9.0,
+    "dense_candidate_k": 100,
+    "bm25_candidate_k": 100,
+    "fused_candidate_k": 100,
+    "fusion_identity": "chunk_id",
+    "evaluation_identity": "doc_id"
+  },
+  "selection_rationale": "User-requested final weighting comparisons following observed improvements at 75:25.",
+  "mean_union_candidate_recall": 0.9748914459400781,
+  "mean_fused_candidate_recall": 0.9672926617455493,
+  "reused_dense_rankings": true,
+  "reused_bm25_rankings": true,
+  "additional_query_embeddings": 0,
+  "additional_document_embeddings": 0,
+  "additional_index_construction": false
+}

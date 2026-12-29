@@ -533,3 +533,109 @@ the local suite to 53 passing tests in 22.81 seconds.
 Hybrid retrieval is an experimental configuration. Its
 inclusion in the final application depends on measured
 Recall@5 and acceptable engineering costs.
+
+## Fixed-chunk hybrid retrieval experiments
+
+### Experimental configuration
+
+Weighted reciprocal rank fusion (RRF) was evaluated on the
+existing fixed-token chunks and development question split.
+Each retriever contributed at most 100 ranked chunks.
+Fusion operated on chunk IDs with smoothing constant 60
+and retained at most 100 fused chunks.
+Evaluation deduplicated ranked chunks by benchmark document ID.
+Recall@5 remained the sole primary quality metric.
+
+All configurations used the same 329 eligible development
+questions, corpus records, chunk representation and candidate
+depth. Dense and BM25 candidate rankings were reused.
+No additional document embeddings or indexes were constructed.
+
+The weighting search was expanded after initial development
+results showed that increasing lexical weight improved recall.
+Five hybrid ratios were evaluated, rather than claiming an
+exhaustive or globally optimal weight search.
+
+### Development retrieval quality
+
+| Method | BM25:Dense | 10K Recall@5 | 20K Recall@5 |
+|---|---|---:|---:|
+| Dense | 0:100 | 72.23% | 68.76% |
+| Equal RRF | 50:50 | 84.53% | 79.91% |
+| Weighted RRF | 66.67:33.33 | 87.04% | 83.18% |
+| Weighted RRF | 75:25 | 87.60% | 84.00% |
+| Weighted RRF | 80:20 | 87.79% | 84.31% |
+| Weighted RRF | 90:10 | 87.68% | 84.59% |
+| BM25 | 100:0 | 86.48% | 83.08% |
+
+### Best measured fixed-chunk configurations
+
+| Metric | 10K: 80:20 RRF | 20K: 90:10 RRF |
+|---|---:|---:|
+| recall@5 | 0.8779 | 0.8459 |
+| recall@10 | 0.9322 | 0.8958 |
+| recall@20 | 0.9449 | 0.9298 |
+| recall@50 | 0.9627 | 0.9486 |
+| recall@100 | 0.9673 | 0.9611 |
+| mrr@5 | 0.8198 | 0.7890 |
+| ndcg@5 | 0.8261 | 0.7900 |
+
+### Evidence complementarity
+
+| Candidate coverage | 10K | 20K |
+|---|---:|---:|
+| Dense candidate recall | 88.94% | 86.70% |
+| BM25 candidate recall | 96.73% | 96.11% |
+| Combined candidate union recall | 97.49% | 96.81% |
+| Equal-weight fused recall | 96.87% | 95.22% |
+
+Dense retrieval contributed exclusive annotated evidence
+for four development questions on 10K and three on 20K.
+BM25 contributed exclusive annotated evidence for 38 and
+45 questions, respectively.
+Equal-weight fusion underperformed standalone BM25 at Recall@5.
+Increasing lexical weight recovered and improved early ranking
+quality without increasing aggregate Recall@100 in the
+best measured fixed-chunk configurations.
+
+### Engineering trade-offs
+
+| Resource | 10K | 20K |
+|---|---:|---:|
+| Dense index | 132.60 MiB | 263.55 MiB |
+| BM25 index | 50.55 MiB | 96.60 MiB |
+| Combined indexes | 183.15 MiB | 360.14 MiB |
+| Best-ratio cached fusion P95 | 11.99 ms | 11.13 ms |
+
+Index storage excludes shared chunk metadata and embedding
+model weights. Cached fusion latency measures fusion and
+metadata assembly only, not complete hybrid retrieval.
+Deployment latency and memory feasibility remain unverified.
+
+### Selection and limitations
+
+The best measured fixed-chunk configurations were 80:20 RRF
+for 10K and 90:10 RRF for 20K. Both exceeded the strict
+83% development Recall@5 target.
+The 20K configuration is the leading quality candidate,
+while standalone BM25 remains a lightweight alternative.
+
+Relative to standalone BM25, the best configurations improved
+Recall@5 by 1.30 percentage points on 10K and 1.51 percentage
+points on 20K. The 20K paired comparison improved eight
+questions, declined three and left 318 unchanged.
+
+The expanded weighting search increases development-set
+selection bias. Statistical superiority has not been established.
+The reported ratios are the best evaluated settings, not
+globally optimal weights. No held-out question results were
+used to select them.
+
+Further weight tuning is closed. Final retrieval selection
+remains subject to chunking comparison and deployment
+feasibility before the held-out evaluation.
+
+Aggregate metrics, category results and experiment manifests
+are retained in `evaluation/results/`. Per-query metrics,
+chunk rankings and candidate coverage remain in ignored
+local evaluation artifacts.

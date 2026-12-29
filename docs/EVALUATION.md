@@ -1294,3 +1294,159 @@ of held-out retrieval quality.
 Manifest SHA256: `52c8d79c7f81fa66966323f2c69f5450c313b9927673388511a3872eb908ea99`
 
 Source repository commit: `65a75cfdf840c04c8434d7e3fe16f54f34ad0938`
+
+## Final held-out retrieval evaluation
+
+### Evaluation integrity
+
+All four configurations were evaluated after the
+configuration freeze was committed to the repository.
+
+The freeze commit is `116d83b6ab11a8cc1c77480289c01b0e2eb9ef34`.
+
+All 20 frozen artifact identities were verified in Kaggle
+before retrieval. The evaluation used 141 eligible
+questions from the 150-question held-out split.
+
+Nine questions without annotated evidence IDs were
+excluded from document-level retrieval metrics.
+
+Query embeddings were computed once and shared across
+the four compatible configurations. No document embeddings,
+indexes or reranker scores were regenerated.
+
+The evaluation produced 564 query-configuration results
+and 56,400 ranked chunks.
+
+### Primary metric results
+
+| Configuration | Development Recall@5 | Held-out Recall@5 | Generalization change | Held-out Recall@100 |
+| --- | ---: | ---: | ---: | ---: |
+| baseline_dense_fixed_10k | 72.2297% | 71.7021% | -0.5276 pp | 90.6225% |
+| baseline_dense_fixed_20k | 68.7618% | 64.3203% | -4.4414 pp | 87.8546% |
+| hybrid_recursive_10k | 89.4844% | 85.5004% | -3.9840 pp | 97.7147% |
+| hybrid_recursive_20k | 85.2442% | 78.9500% | -6.2943 pp | 94.1686% |
+
+Both optimized configurations improve substantially over
+their respective dense baselines on held-out questions.
+
+The selected 20K configuration exceeds the strict 83%
+development minimum but achieves 78.9500% held-out
+Recall@5. The observed generalization decline is
+approximately 6.29 percentage points.
+
+The held-out result is below the development reference
+threshold and is reported as a quality limitation.
+
+### Recall across retrieval cutoffs
+
+| Metric | 10K baseline | 20K baseline | 10K final | 20K final |
+| --- | ---: | ---: | ---: | ---: |
+| Recall@5 | 71.7021% | 64.3203% | 85.5004% | 78.9500% |
+| Recall@10 | 76.8322% | 71.9858% | 91.2136% | 84.5843% |
+| Recall@20 | 82.6340% | 77.1277% | 93.2132% | 89.4110% |
+| Recall@50 | 89.1154% | 84.9389% | 96.2963% | 93.9224% |
+| Recall@100 | 90.6225% | 87.8546% | 97.7147% | 94.1686% |
+
+### Paired baseline-to-final improvements
+
+| Corpus | Absolute improvement | Relative improvement | Improved queries | Declined queries | Unchanged queries |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 10K | +13.7983 pp | 19.2439% | 32 | 8 | 101 |
+| 20K | +14.6296 pp | 22.7450% | 34 | 7 | 100 |
+
+These paired results describe observed changes in
+per-query Recall@5. No statistical significance claim
+is made.
+
+### Selected 20K category-level results
+
+| Category | Questions | Baseline Recall@5 | Final Recall@5 | Final Recall@100 | Improvement |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| semantic | 37 | 21.6216% | 51.3514% | 83.7838% | +29.7297 pp |
+| completeness | 6 | 31.6667% | 57.4074% | 79.6296% | +25.7407 pp |
+| project_related | 12 | 69.0972% | 82.2917% | 100.0000% | +13.1944 pp |
+| basic | 53 | 79.2453% | 86.7925% | 98.1132% | +7.5472 pp |
+| constrained | 9 | 100.0000% | 100.0000% | 100.0000% | +0.0000 pp |
+| conflicting_info | 6 | 75.0000% | 100.0000% | 100.0000% | +25.0000 pp |
+| miscellaneous | 6 | 100.0000% | 100.0000% | 100.0000% | +0.0000 pp |
+| intra_document_reasoning | 12 | 91.6667% | 100.0000% | 100.0000% | +8.3333 pp |
+
+Semantic retrieval remains the largest observed weakness
+in the selected configuration despite a substantial
+improvement over the original baseline.
+
+Completeness questions also have relatively low recall,
+but the category contains only six eligible questions.
+
+Perfect retrieval recall in small categories does not
+establish perfect generalization or answer correctness.
+
+### Evidence coverage and ranking limitations
+
+| Corpus | Complete at 5 | Partial at 5 | None at 5 | Missing at 100 | Additional evidence beyond 5 | Both limitations |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 10K | 114 | 11 | 16 | 4 | 25 | 2 |
+| 20K | 105 | 10 | 26 | 9 | 28 | 1 |
+
+For the selected 20K configuration, 36 questions lack
+some or all annotated evidence in the first five unique
+documents.
+
+Of these questions, 27 have additional evidence beyond
+cutoff five and complete evidence by cutoff 100.
+Eight have missing evidence at cutoff 100 without
+additional evidence beyond cutoff five.
+One exhibits both limitations.
+
+Candidate coverage here refers to the retained final
+ranking, not the full pre-fusion candidate union.
+
+These observations distinguish evidence availability
+from ranking limitations without establishing the
+underlying cause of individual failures.
+
+### Final retrieval selection
+
+The 20K recursive weighted hybrid configuration remains
+the selected deployment target.
+
+The selection was established using development quality
+and measured CPU resources before held-out evaluation.
+
+The 10K configuration achieved higher held-out recall,
+but the held-out results were not used to change the
+frozen selection.
+
+No post-held-out retrieval tuning was performed.
+
+The selected configuration retains recursive chunking,
+normalized BGE-base embeddings, exact FAISS retrieval,
+Lucene BM25, weighted reciprocal rank fusion with a
+BM25-to-dense weight ratio of 9:1, and no reranker.
+
+### Limitations
+
+- The corpora are benchmark-conditioned and preserve
+  annotated evidence IDs from both question splits.
+- The results measure unseen-query generalization over
+  the sampled corpora, not official full-corpus scores.
+- Relevance annotations may be incomplete.
+- The selected configuration has a measurable
+  development-to-held-out generalization gap.
+- Category sample sizes vary substantially.
+- Offline evaluation with shared query embeddings does
+  not measure interactive retrieval latency.
+- Actual hosting compatibility and reliable peak RSS
+  remain unverified.
+- Retrieval recall does not establish generation
+  correctness, faithfulness or citation quality.
+
+### Reproducible evidence
+
+- [Held-out summary](../evaluation/results/heldout/heldout_summary.csv)
+- [Evaluation manifest](../evaluation/results/heldout/evaluation_manifest.json)
+- [Paired improvement analysis](../evaluation/results/heldout/analysis/baseline_final_comparison.csv)
+- [Category comparison](../evaluation/results/heldout/analysis/category_comparison.csv)
+- [Evidence failure analysis](../evaluation/results/heldout/analysis/failure_summary.csv)
+- [Final retrieval decision](../evaluation/results/heldout/analysis/final_retrieval_decision.json)

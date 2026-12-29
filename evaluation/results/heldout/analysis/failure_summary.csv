@@ -1,0 +1,3 @@
+corpus,evaluated_questions,all_evidence_at_5,partial_evidence_at_5,zero_evidence_at_5,missing_evidence_at_100,additional_evidence_beyond_5,both_candidate_and_ranking_loss,all_evidence_at_100
+10k,141,114,11,16,4,25,2,137
+20k,141,105,10,26,9,28,1,132
